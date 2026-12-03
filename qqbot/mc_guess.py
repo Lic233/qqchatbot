@@ -88,6 +88,10 @@ RESET_LABEL = "每周四 0 点清零"
 # 冷场提醒：一个人猜对之后隔多久没人接话，就催一句（不占轮数、不改任何局内状态）
 NUDGE_IDLE = 180.0              # 三分钟没人动就催
 NUDGE_MAX = 2                   # 一局最多催两次
+
+# 前三轮就猜中：结算后面追加一张表情包（data/images/ 下的本地图）
+WIN_GIF_ROUNDS = 3
+WIN_GIF = "这不是外挂.gif"
 NUDGE_CHECK_INTERVAL = 20.0     # 后台多久看一眼（handler 的定时任务用）
 NUDGE_TALK = (
     "快点啊，我等的花都谢了💔（还剩 {left} 次机会）",
@@ -543,7 +547,11 @@ class MCGuess:
 
         if win:
             self._games.pop(game.group, None)
-            return {"reply": self._win_text(game, guess)}
+            result = {"reply": self._win_text(game, guess)}
+            # 前三轮拿下太快，附一张「这不是外挂」；第四轮之后就正常结算
+            if game.rounds <= WIN_GIF_ROUNDS:
+                result["image"] = WIN_GIF
+            return result
 
         if game.left <= 0:
             self._games.pop(game.group, None)
@@ -663,10 +671,12 @@ class MCGuess:
         return text
 
     def _win_flavor(self, game: Game) -> str:
-        """猜中时的趣味吐槽（纯文案，不影响任何结算）。"""
-        if game.rounds == 1:
-            return "—— 1 轮秒杀，这不是外挂？"
-        if game.rounds <= 3:
+        """猜中时的趣味吐槽（纯文案，不影响任何结算）。
+
+        前三轮还会额外附一张「这不是外挂」的表情包（见 ``WIN_GIF``），
+        所以这里不再用文字重复一遍。
+        """
+        if game.rounds <= WIN_GIF_ROUNDS:
             return "，这速度有点东西喵。"
         if game.left <= 0:
             return f"，第 {MAX_ROUNDS} 轮绝杀！"
@@ -680,7 +690,7 @@ class MCGuess:
             shown += f" 等 {len(players)} 人"
         lines = [
             f"🎉 猜中啦！答案是「{game.target.name}」",
-            f"{game.target.name}：{game.target.note}",
+            f"{game.target.note}",
         ]
         if game.target.colored:
             lines.append("（带颜色的题只认后缀：猜「羊毛」或「红色羊毛」都算对喵）")
@@ -715,5 +725,6 @@ class MCGuess:
 __all__ = [
     "Game", "Guess", "MAX_ROUNDS", "MCGuess", "MODE_EASY", "MODE_HARD",
     "MODE_LABELS", "RESET_LABEL", "RESET_WEEKDAY", "SESSION_TTL",
+    "WIN_GIF", "WIN_GIF_ROUNDS",
     "check_data", "ITEMS", "week_key",
 ]

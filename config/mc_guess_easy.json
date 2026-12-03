@@ -70,21 +70,21 @@
       "name": "深板岩", "version": "1.17", "type": "方块",
       "tags": ["石材", "地形"], "world": "主世界",
       "note": "y=0 往下的那层硬石头。",
-      "aliases": ["deepslate"], "weight": 1,
+      "aliases": ["deepslate"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "凝灰岩", "version": "1.17", "type": "方块",
       "tags": ["石材", "地形"], "world": "主世界",
       "note": "铜矿附近常见的灰石头。",
-      "aliases": ["tuff"], "weight": 1,
+      "aliases": ["tuff"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["凝灰岩台阶", "凝灰岩墙", "凝灰岩楼梯", "磨制凝灰岩"]
     },
     {
       "name": "方解石", "version": "1.17", "type": "方块",
       "tags": ["石材", "地形"], "world": "主世界",
       "note": "紫水晶洞里白色的那一层。",
-      "aliases": ["calcite"], "weight": 1,
+      "aliases": ["calcite"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -133,7 +133,7 @@
       "name": "蓝冰", "version": "1.13", "type": "方块",
       "tags": ["地形", "建筑"], "world": "主世界",
       "note": "冰里最滑的一种。",
-      "aliases": ["blue_ice"], "weight": 1,
+      "aliases": ["blue_ice"], "weight": 1.2,
       "crafted_from": ["浮冰"], "crafts_into": []
     },
     {
@@ -175,7 +175,7 @@
       "name": "平滑石头", "version": "1.14", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "烧过的石头，表面很平。",
-      "aliases": ["smooth_stone"], "weight": 1,
+      "aliases": ["smooth_stone"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["平滑石头台阶", "高炉"]
     },
     {
@@ -203,7 +203,7 @@
       "name": "砖块", "version": "远古", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "黏土烧成砖再摆一块。",
-      "aliases": ["bricks"], "weight": 1,
+      "aliases": ["bricks", "红砖块"], "weight": 1,
       "crafted_from": ["红砖"], "crafts_into": ["红砖台阶", "红砖墙", "红砖楼梯"]
     },
     {
@@ -245,14 +245,14 @@
       "name": "黑石", "version": "1.16", "type": "方块",
       "tags": ["石材", "建筑"], "world": "下界",
       "note": "圆石的黑色替身。",
-      "aliases": ["blackstone"], "weight": 1,
+      "aliases": ["blackstone"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["熔炉", "矛", "石剑", "石斧", "石锄", "石锹", "石镐", "磨制黑石", "酿造台", "锻造模板", "黑石台阶", "黑石墙", "黑石楼梯"]
     },
     {
       "name": "玄武岩", "version": "1.16", "type": "方块",
       "tags": ["石材", "地形"], "world": "下界",
       "note": "灵魂沙峡谷里一根一根的柱子。",
-      "aliases": ["basalt"], "weight": 1,
+      "aliases": ["basalt"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["磨制玄武岩"]
     },
     {
@@ -266,7 +266,7 @@
       "name": "灵魂土", "version": "1.16", "type": "方块",
       "tags": ["地形", "建筑"], "world": "下界",
       "note": "当路走不会减速的灵魂沙。",
-      "aliases": ["soul_soil"], "weight": 1,
+      "aliases": ["soul_soil"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["灵魂火把", "灵魂营火"]
     },
     {
@@ -294,28 +294,28 @@
       "name": "菌光体", "version": "1.16", "type": "方块",
       "tags": ["植物", "照明"], "world": "下界",
       "note": "长在菌柄上的光，一挖就碎。",
-      "aliases": ["shroomlight"], "weight": 1,
+      "aliases": ["shroomlight"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "哭泣的黑曜石", "version": "1.16", "type": "方块",
       "tags": ["石材", "稀有"], "world": "下界",
       "note": "紫色的黑曜石，能做重生锚。",
-      "aliases": ["crying_obsidian"], "weight": 1,
+      "aliases": ["crying_obsidian"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["重生锚"]
     },
     {
       "name": "远古残骸", "version": "1.16", "type": "方块",
       "tags": ["矿物", "稀有"], "world": "下界",
       "note": "烧成下界合金碎片，做神装全靠它。",
-      "aliases": ["ancient_debris"], "weight": 1,
+      "aliases": ["ancient_debris"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "铜矿石", "version": "1.17", "type": "方块",
       "tags": ["矿物", "金属"], "world": "主世界",
       "note": "会慢慢氧化变绿的那种。",
-      "aliases": ["copper_ore"], "weight": 1,
+      "aliases": ["copper_ore"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -378,28 +378,28 @@
       "name": "紫水晶块", "version": "1.17", "type": "方块",
       "tags": ["宝石", "装饰"], "world": "主世界",
       "note": "紫水晶母岩上长出来的。",
-      "aliases": ["amethyst_block"], "weight": 1,
+      "aliases": ["amethyst_block"], "weight": 1.2,
       "crafted_from": ["紫水晶碎片"], "crafts_into": []
     },
     {
       "name": "粗铁", "version": "1.17", "type": "方块",
       "tags": ["矿物", "金属"], "world": "主世界",
       "note": "没烧过的铁矿石，可以直接摆着。",
-      "aliases": ["raw_iron_block"], "weight": 1,
+      "aliases": ["raw_iron_block"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "粗金", "version": "1.17", "type": "方块",
       "tags": ["矿物", "金属"], "world": "主世界",
       "note": "没烧过的金矿石。",
-      "aliases": ["raw_gold_block"], "weight": 1,
+      "aliases": ["raw_gold_block"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "粗铜", "version": "1.17", "type": "方块",
       "tags": ["矿物", "金属"], "world": "主世界",
       "note": "没烧过的铜矿石。",
-      "aliases": ["raw_copper_block"], "weight": 1,
+      "aliases": ["raw_copper_block"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -469,14 +469,14 @@
       "name": "铜块", "version": "1.17", "type": "方块",
       "tags": ["金属", "建筑"], "world": "无",
       "note": "九个铜锭压一块，放久了会长铜绿。",
-      "aliases": ["block_of_copper"], "weight": 1,
+      "aliases": ["block_of_copper", "斑驳的铜块", "锈蚀的铜块", "氧化的铜块", "涂蜡的铜块", "涂蜡的斑驳铜块", "涂蜡的锈蚀铜块", "涂蜡的氧化铜块"], "weight": 1.2,
       "crafted_from": ["蜜脾", "铜锭"], "crafts_into": ["切制铜块", "铜格栅", "铜灯", "铜锭", "锻造模板"]
     },
     {
       "name": "下界合金块", "version": "1.16", "type": "方块",
       "tags": ["金属", "稀有"], "world": "无",
       "note": "九个下界合金锭压一块，硬得离谱。",
-      "aliases": ["netherite_block"], "weight": 1,
+      "aliases": ["netherite_block"], "weight": 1.2,
       "crafted_from": ["下界合金锭"], "crafts_into": ["下界合金锭"]
     },
     {
@@ -525,42 +525,42 @@
       "name": "红树原木", "version": "1.19", "type": "方块",
       "tags": ["木材", "建筑"], "world": "主世界",
       "note": "红树林沼泽里长出来的。",
-      "aliases": ["mangrove_log"], "weight": 1,
+      "aliases": ["mangrove_log"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["灵魂营火", "烟熏炉", "红树木", "红树木板", "营火"]
     },
     {
       "name": "樱花原木", "version": "1.20", "type": "方块",
       "tags": ["木材", "建筑"], "world": "主世界",
       "note": "樱花树林的浪漫，树苗还能种回去。",
-      "aliases": ["cherry_log"], "weight": 1,
+      "aliases": ["cherry_log"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["樱花木", "樱花木板", "灵魂营火", "烟熏炉", "营火"]
     },
     {
       "name": "绯红菌柄", "version": "1.16", "type": "方块",
       "tags": ["木材", "植物"], "world": "下界",
       "note": "绯红森林的“树”，其实是菌柄。",
-      "aliases": ["crimson_stem"], "weight": 1,
+      "aliases": ["crimson_stem"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["灵魂营火", "烟熏炉", "绯红木板", "绯红菌核", "营火"]
     },
     {
       "name": "诡异菌柄", "version": "1.16", "type": "方块",
       "tags": ["木材", "植物"], "world": "下界",
       "note": "诡异森林里蓝绿色的菌柄。",
-      "aliases": ["warped_stem"], "weight": 1,
+      "aliases": ["warped_stem"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["灵魂营火", "烟熏炉", "营火", "诡异木板", "诡异菌核"]
     },
     {
       "name": "竹块", "version": "1.14", "type": "方块",
       "tags": ["植物", "建筑"], "world": "主世界",
       "note": "九根竹子压成一块。",
-      "aliases": ["bamboo_block"], "weight": 1,
+      "aliases": ["bamboo_block"], "weight": 1.2,
       "crafted_from": ["竹子"], "crafts_into": ["竹板"]
     },
     {
       "name": "蘑菇柄", "version": "1.13", "type": "方块",
       "tags": ["植物", "建筑"], "world": "主世界",
       "note": "巨型蘑菇的白色柱子。",
-      "aliases": ["mushroom_stem"], "weight": 1,
+      "aliases": ["mushroom_stem"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -623,35 +623,35 @@
       "name": "红树木板", "version": "1.19", "type": "方块",
       "tags": ["木材", "建筑"], "world": "主世界",
       "note": "带一点红的木板。",
-      "aliases": ["mangrove_planks"], "weight": 1,
+      "aliases": ["mangrove_planks"], "weight": 1.2,
       "crafted_from": ["红树原木"], "crafts_into": ["书架", "制图台", "制箭台", "唱片机", "工作台", "床", "木剑", "木斧", "木桶", "木棍", "木锄", "木锹", "木镐", "活塞", "盾牌", "矛", "砂轮", "碗", "箱子", "红树木压力板", "红树木台阶", "红树木告示牌", "红树木按钮", "红树木栅栏", "红树木栅栏门", "红树木楼梯", "红树木活板门", "红树木船", "红树木门", "织布机", "绊线钩", "蜂箱", "锻造台", "音符盒"]
     },
     {
       "name": "樱花木板", "version": "1.20", "type": "方块",
       "tags": ["木材", "建筑"], "world": "主世界",
       "note": "粉粉的樱花木板。",
-      "aliases": ["cherry_planks"], "weight": 1,
+      "aliases": ["cherry_planks"], "weight": 1.2,
       "crafted_from": ["樱花原木"], "crafts_into": ["书架", "制图台", "制箭台", "唱片机", "工作台", "床", "木剑", "木斧", "木桶", "木棍", "木锄", "木锹", "木镐", "樱花木压力板", "樱花木台阶", "樱花木告示牌", "樱花木按钮", "樱花木栅栏", "樱花木栅栏门", "樱花木楼梯", "樱花木活板门", "樱花木船", "樱花木门", "活塞", "盾牌", "矛", "砂轮", "碗", "箱子", "织布机", "绊线钩", "蜂箱", "锻造台", "音符盒"]
     },
     {
       "name": "竹板", "version": "1.20", "type": "方块",
       "tags": ["植物", "建筑"], "world": "主世界",
       "note": "竹子劈出来的板子。",
-      "aliases": ["bamboo_planks"], "weight": 1,
+      "aliases": ["bamboo_planks"], "weight": 1.2,
       "crafted_from": ["竹块"], "crafts_into": ["书架", "制图台", "制箭台", "唱片机", "工作台", "床", "木剑", "木斧", "木桶", "木棍", "木锄", "木锹", "木镐", "活塞", "盾牌", "矛", "砂轮", "碗", "竹压力板", "竹台阶", "竹告示牌", "竹按钮", "竹栅栏", "竹栅栏门", "竹楼梯", "竹活板门", "竹筏", "竹门", "箱子", "织布机", "绊线钩", "蜂箱", "锻造台", "音符盒"]
     },
     {
       "name": "绯红木板", "version": "1.16", "type": "方块",
       "tags": ["木材", "建筑"], "world": "无",
       "note": "绯红菌柄做的木板。",
-      "aliases": ["crimson_planks"], "weight": 1,
+      "aliases": ["crimson_planks"], "weight": 1.2,
       "crafted_from": ["绯红菌柄"], "crafts_into": ["书架", "制图台", "制箭台", "唱片机", "工作台", "床", "木剑", "木斧", "木桶", "木棍", "木锄", "木锹", "木镐", "活塞", "盾牌", "矛", "砂轮", "碗", "箱子", "织布机", "绊线钩", "绯红木压力板", "绯红木台阶", "绯红木告示牌", "绯红木按钮", "绯红木栅栏", "绯红木栅栏门", "绯红木楼梯", "绯红木活板门", "绯红木门", "蜂箱", "锻造台", "音符盒"]
     },
     {
       "name": "诡异木板", "version": "1.16", "type": "方块",
       "tags": ["木材", "建筑"], "world": "无",
       "note": "诡异菌柄做的木板。",
-      "aliases": ["warped_planks"], "weight": 1,
+      "aliases": ["warped_planks"], "weight": 1.2,
       "crafted_from": ["诡异菌柄"], "crafts_into": ["书架", "制图台", "制箭台", "唱片机", "工作台", "床", "木剑", "木斧", "木桶", "木棍", "木锄", "木锹", "木镐", "活塞", "盾牌", "矛", "砂轮", "碗", "箱子", "织布机", "绊线钩", "蜂箱", "诡异木压力板", "诡异木台阶", "诡异木告示牌", "诡异木按钮", "诡异木栅栏", "诡异木栅栏门", "诡异木楼梯", "诡异木活板门", "诡异木门", "锻造台", "音符盒"]
     },
     {
@@ -686,7 +686,7 @@
       "name": "竹子", "version": "1.14", "type": "方块",
       "tags": ["植物", "燃料"], "world": "主世界",
       "note": "熊猫的最爱。",
-      "aliases": ["bamboo"], "weight": 1,
+      "aliases": ["bamboo"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["木棍", "竹块", "脚手架"]
     },
     {
@@ -749,42 +749,42 @@
       "name": "海带", "version": "1.13", "type": "方块",
       "tags": ["植物", "食物"], "world": "主世界",
       "note": "海里成片长的，能烧成海带干。",
-      "aliases": ["kelp"], "weight": 1,
+      "aliases": ["kelp"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "海带块", "version": "1.13", "type": "方块",
       "tags": ["植物", "建筑"], "world": "主世界",
       "note": "九个海带干压一块。",
-      "aliases": ["dried_kelp_block"], "weight": 1,
+      "aliases": ["dried_kelp_block"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "海泡菜", "version": "1.13", "type": "方块",
       "tags": ["植物", "照明"], "world": "主世界",
       "note": "暖水海里会发光的小东西。",
-      "aliases": ["sea_pickle"], "weight": 1,
+      "aliases": ["sea_pickle"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "蜂巢", "version": "1.15", "type": "方块",
       "tags": ["生物", "建筑"], "world": "主世界",
       "note": "蜜蜂的家，剪下来就是蜂箱。",
-      "aliases": ["bee_nest"], "weight": 1,
+      "aliases": ["bee_nest"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "蜂箱", "version": "1.15", "type": "方块",
       "tags": ["木材", "生物"], "world": "无",
       "note": "自己做的蜜蜂房子。",
-      "aliases": ["beehive"], "weight": 1,
+      "aliases": ["beehive"], "weight": 1.2,
       "crafted_from": ["丛林木板", "云杉木板", "樱花木板", "橡木木板", "深色橡木木板", "白桦木板", "竹板", "红树木板", "绯红木板", "苍白橡木木板", "蜜脾", "诡异木板", "金合欢木板"], "crafts_into": []
     },
     {
       "name": "蜂蜜块", "version": "1.15", "type": "方块",
       "tags": ["生物", "装饰"], "world": "无",
       "note": "黏糊糊的，碰一下会被拖住。",
-      "aliases": ["honey_block"], "weight": 1,
+      "aliases": ["honey_block"], "weight": 1.2,
       "crafted_from": ["蜂蜜瓶"], "crafts_into": ["蜂蜜瓶"]
     },
     {
@@ -889,7 +889,7 @@
       "name": "蜡烛", "version": "1.17", "type": "方块",
       "tags": ["生物", "照明", "可染色"], "world": "无",
       "note": "插在蛋糕上也很好看。",
-      "aliases": ["candle"], "colored": true, "weight": 1,
+      "aliases": ["candle"], "colored": true, "weight": 1.2,
       "crafted_from": ["染料", "线", "蜜脾"], "crafts_into": []
     },
     {
@@ -917,35 +917,35 @@
       "name": "脚手架", "version": "1.14", "type": "方块",
       "tags": ["植物", "建筑"], "world": "无",
       "note": "竹子做的，搭高很方便。",
-      "aliases": ["scaffolding"], "weight": 1,
+      "aliases": ["scaffolding"], "weight": 1.2,
       "crafted_from": ["竹子", "线"], "crafts_into": []
     },
     {
       "name": "锁链", "version": "1.16", "type": "方块",
       "tags": ["金属", "装饰"], "world": "下界",
       "note": "堡垒里挂灯笼的那种链子。",
-      "aliases": ["chain"], "weight": 1,
-      "crafted_from": ["铁粒", "铁锭"], "crafts_into": ["悬挂式丛林木告示牌", "悬挂式云杉木告示牌", "悬挂式樱花木告示牌", "悬挂式橡木告示牌", "悬挂式深色橡木告示牌", "悬挂式白桦木告示牌", "悬挂式竹告示牌", "悬挂式红树木告示牌", "悬挂式绯红木告示牌", "悬挂式苍白橡木告示牌", "悬挂式诡异木告示牌", "悬挂式金合欢木告示牌"]
+      "aliases": ["chain", "铁链"], "weight": 1.2,
+      "crafted_from": ["铁粒", "铁锭"], "crafts_into": ["悬挂式丛林木告示牌", "悬挂式云杉木告示牌", "悬挂式杨木告示牌", "悬挂式樱花木告示牌", "悬挂式橡木告示牌", "悬挂式深色橡木告示牌", "悬挂式白桦木告示牌", "悬挂式竹告示牌", "悬挂式红树木告示牌", "悬挂式绯红木告示牌", "悬挂式苍白橡木告示牌", "悬挂式诡异木告示牌", "悬挂式金合欢木告示牌"]
     },
     {
       "name": "灯笼", "version": "1.14", "type": "方块",
       "tags": ["金属", "照明"], "world": "主世界",
       "note": "挂在村庄路边的小灯。",
-      "aliases": ["lantern"], "weight": 1,
+      "aliases": ["lantern"], "weight": 1.2,
       "crafted_from": ["火把", "铁粒"], "crafts_into": []
     },
     {
       "name": "灵魂灯笼", "version": "1.16", "type": "方块",
       "tags": ["金属", "照明"], "world": "无",
       "note": "蓝色的火，挂在灵魂沙上。",
-      "aliases": ["soul_lantern"], "weight": 1,
+      "aliases": ["soul_lantern"], "weight": 1.2,
       "crafted_from": ["灵魂火把", "铁粒"], "crafts_into": []
     },
     {
       "name": "灵魂火把", "version": "1.16", "type": "方块",
       "tags": ["木材", "照明"], "world": "无",
       "note": "蓝火把，得用灵魂沙点。",
-      "aliases": ["soul_torch"], "weight": 1,
+      "aliases": ["soul_torch"], "weight": 1.2,
       "crafted_from": ["木棍", "木炭", "灵魂土", "灵魂沙", "煤炭"], "crafts_into": ["灵魂灯笼"]
     },
     {
@@ -959,7 +959,7 @@
       "name": "营火", "version": "1.14", "type": "方块",
       "tags": ["木材", "照明", "烹饪"], "world": "主世界",
       "note": "能烤肉，烟还能当路标。",
-      "aliases": ["campfire"], "weight": 1,
+      "aliases": ["campfire"], "weight": 1.2,
       "crafted_from": ["丛林原木", "丛林木", "云杉原木", "云杉木", "去皮丛林木", "去皮云杉木", "去皮樱花原木", "去皮樱花木", "去皮橡木", "去皮橡木原木", "去皮深色橡木", "去皮深色橡木原木", "去皮白桦木", "去皮红树原木", "去皮红树木", "去皮绯红菌柄", "去皮绯红菌核", "去皮苍白橡木", "去皮苍白橡木原木", "去皮诡异菌柄", "去皮诡异菌核", "去皮金合欢木", "木棍", "木炭", "樱花原木", "樱花木", "橡木", "橡木原木", "深色橡木", "深色橡木原木", "煤炭", "白桦原木", "白桦木", "红树原木", "红树木", "绯红菌柄", "绯红菌核", "苍白橡木", "苍白橡木原木", "诡异菌柄", "诡异菌核", "金合欢原木", "金合欢木"], "crafts_into": []
     },
     {
@@ -1002,13 +1002,13 @@
       "tags": ["木材", "存储"], "world": "主世界",
       "note": "最基础的储物箱。",
       "aliases": ["chest"], "weight": 1,
-      "crafted_from": ["丛林木板", "云杉木板", "杨木木板", "樱花木板", "橡木木板", "深色橡木木板", "白桦木板", "竹板", "红树木板", "绯红木板", "苍白橡木木板", "诡异木板", "金合欢木板"], "crafts_into": ["丛林木运输船", "云杉木运输船", "樱花木运输船", "橡木运输船", "深色橡木运输船", "漏斗", "潜影盒", "白桦木运输船", "红树木运输船", "苍白橡木运输船", "运输竹筏", "金合欢木运输船", "铜箱子", "陷阱箱"]
+      "crafted_from": ["丛林木板", "云杉木板", "杨木木板", "樱花木板", "橡木木板", "深色橡木木板", "白桦木板", "竹板", "红树木板", "绯红木板", "苍白橡木木板", "诡异木板", "金合欢木板"], "crafts_into": ["丛林木运输船", "云杉木运输船", "杨木运输船", "樱花木运输船", "橡木运输船", "深色橡木运输船", "漏斗", "潜影盒", "白桦木运输船", "红树木运输船", "苍白橡木运输船", "运输竹筏", "金合欢木运输船", "铜箱子", "陷阱箱"]
     },
     {
       "name": "木桶", "version": "1.14", "type": "方块",
       "tags": ["木材", "存储"], "world": "主世界",
       "note": "钓鱼钓上来的那种桶。",
-      "aliases": ["barrel"], "weight": 1,
+      "aliases": ["barrel"], "weight": 1.2,
       "crafted_from": ["丛林木台阶", "丛林木板", "云杉木台阶", "云杉木板", "樱花木台阶", "樱花木板", "橡木台阶", "橡木木板", "深色橡木台阶", "深色橡木木板", "白桦木台阶", "白桦木板", "竹台阶", "竹板", "红树木台阶", "红树木板", "绯红木台阶", "绯红木板", "苍白橡木台阶", "苍白橡木木板", "诡异木台阶", "诡异木板", "金合欢木台阶", "金合欢木板"], "crafts_into": []
     },
     {
@@ -1022,14 +1022,14 @@
       "name": "高炉", "version": "1.14", "type": "方块",
       "tags": ["石材", "烹饪", "金属"], "world": "主世界",
       "note": "烧矿快一倍。",
-      "aliases": ["blast_furnace"], "weight": 1,
+      "aliases": ["blast_furnace"], "weight": 1.2,
       "crafted_from": ["平滑石头", "熔炉", "铁锭"], "crafts_into": []
     },
     {
       "name": "烟熏炉", "version": "1.14", "type": "方块",
       "tags": ["石材", "烹饪"], "world": "主世界",
       "note": "烤肉专用，比熔炉快。",
-      "aliases": ["smoker"], "weight": 1,
+      "aliases": ["smoker"], "weight": 1.2,
       "crafted_from": ["丛林原木", "丛林木", "云杉原木", "云杉木", "去皮丛林木", "去皮云杉木", "去皮樱花原木", "去皮樱花木", "去皮橡木", "去皮橡木原木", "去皮深色橡木", "去皮深色橡木原木", "去皮白桦木", "去皮红树原木", "去皮红树木", "去皮绯红菌柄", "去皮绯红菌核", "去皮苍白橡木", "去皮苍白橡木原木", "去皮诡异菌柄", "去皮诡异菌核", "去皮金合欢木", "樱花原木", "樱花木", "橡木", "橡木原木", "深色橡木", "深色橡木原木", "熔炉", "白桦原木", "白桦木", "红树原木", "红树木", "绯红菌柄", "绯红菌核", "苍白橡木", "苍白橡木原木", "诡异菌柄", "诡异菌核", "金合欢原木", "金合欢木"], "crafts_into": []
     },
     {
@@ -1043,35 +1043,35 @@
       "name": "制图台", "version": "1.14", "type": "方块",
       "tags": ["木材", "装饰"], "world": "主世界",
       "note": "把地图放大、锁定的桌子。",
-      "aliases": ["cartography_table"], "weight": 1,
+      "aliases": ["cartography_table"], "weight": 1.2,
       "crafted_from": ["丛林木板", "云杉木板", "樱花木板", "橡木木板", "深色橡木木板", "白桦木板", "竹板", "红树木板", "纸", "绯红木板", "苍白橡木木板", "诡异木板", "金合欢木板"], "crafts_into": []
     },
     {
       "name": "讲台", "version": "1.14", "type": "方块",
       "tags": ["木材", "装饰"], "world": "主世界",
       "note": "放书给人读的台子。",
-      "aliases": ["lectern"], "weight": 1,
+      "aliases": ["lectern"], "weight": 1.2,
       "crafted_from": ["丛林木台阶", "书架", "云杉木台阶", "樱花木台阶", "橡木台阶", "深色橡木台阶", "白桦木台阶", "竹台阶", "红树木台阶", "绯红木台阶", "苍白橡木台阶", "诡异木台阶", "金合欢木台阶"], "crafts_into": []
     },
     {
       "name": "织布机", "version": "1.14", "type": "方块",
       "tags": ["木材", "装饰"], "world": "主世界",
       "note": "给旗帜画图案的机器。",
-      "aliases": ["loom"], "weight": 1,
+      "aliases": ["loom"], "weight": 1.2,
       "crafted_from": ["丛林木板", "云杉木板", "樱花木板", "橡木木板", "深色橡木木板", "白桦木板", "竹板", "红树木板", "线", "绯红木板", "苍白橡木木板", "诡异木板", "金合欢木板"], "crafts_into": []
     },
     {
       "name": "切石机", "version": "1.14", "type": "方块",
       "tags": ["石材", "装饰"], "world": "主世界",
       "note": "把石头切成各种形状。",
-      "aliases": ["stonecutter"], "weight": 1,
+      "aliases": ["stonecutter"], "weight": 1.2,
       "crafted_from": ["石头", "铁锭"], "crafts_into": []
     },
     {
       "name": "堆肥桶", "version": "1.14", "type": "方块",
       "tags": ["木材", "植物"], "world": "主世界",
       "note": "把植物变成骨粉。",
-      "aliases": ["composter"], "weight": 1,
+      "aliases": ["composter"], "weight": 1.2,
       "crafted_from": ["丛林木台阶", "云杉木台阶", "樱花木台阶", "橡木台阶", "深色橡木台阶", "白桦木台阶", "竹台阶", "红树木台阶", "绯红木台阶", "苍白橡木台阶", "诡异木台阶", "金合欢木台阶"], "crafts_into": []
     },
     {
@@ -1093,13 +1093,13 @@
       "tags": ["宝石", "照明"], "world": "无",
       "note": "基座摆好，天上就有一道光柱。",
       "aliases": ["beacon"], "weight": 1,
-      "crafted_from": ["玻璃", "黑曜石"], "crafts_into": []
+      "crafted_from": ["下界之星", "玻璃", "黑曜石"], "crafts_into": []
     },
     {
       "name": "潮涌核心", "version": "1.13", "type": "方块",
       "tags": ["宝石", "照明"], "world": "无",
       "note": "埋在海底的宝藏，激活后水下随便呼吸。",
-      "aliases": ["conduit"], "weight": 1,
+      "aliases": ["conduit"], "weight": 1.2,
       "crafted_from": ["海洋之心", "鹦鹉螺壳"], "crafts_into": []
     },
     {
@@ -1281,7 +1281,7 @@
       "name": "调试棒", "version": "1.13", "type": "方块",
       "tags": ["装饰", "稀有"], "world": "无",
       "note": "改方块状态的神秘木棍。",
-      "aliases": ["debug_stick"], "weight": 1,
+      "aliases": ["debug_stick"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -1498,35 +1498,35 @@
       "name": "下界合金剑", "version": "1.16", "type": "武器",
       "tags": ["金属", "战斗", "稀有"], "world": "无",
       "note": "下界合金制的剑。砍怪的基本款，越往后越贵。",
-      "aliases": ["netherite_sword"], "weight": 1,
+      "aliases": ["netherite_sword"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "下界合金镐", "version": "1.16", "type": "工具",
       "tags": ["金属", "采集", "稀有"], "world": "无",
       "note": "下界合金制的镐。挖矿离不开它。",
-      "aliases": ["netherite_pickaxe"], "weight": 1,
+      "aliases": ["netherite_pickaxe"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "下界合金斧", "version": "1.16", "type": "工具",
       "tags": ["金属", "采集", "稀有"], "world": "无",
       "note": "下界合金制的斧。砍树、砍怪都行。",
-      "aliases": ["netherite_axe"], "weight": 1,
+      "aliases": ["netherite_axe"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "下界合金锹", "version": "1.16", "type": "工具",
       "tags": ["金属", "采集", "稀有"], "world": "无",
       "note": "下界合金制的锹。挖土挖沙最快。",
-      "aliases": ["netherite_shovel"], "weight": 1,
+      "aliases": ["netherite_shovel"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "下界合金锄", "version": "1.16", "type": "工具",
       "tags": ["金属", "采集", "稀有"], "world": "无",
       "note": "下界合金制的锄。种地要用的。",
-      "aliases": ["netherite_hoe"], "weight": 1,
+      "aliases": ["netherite_hoe"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -1673,28 +1673,28 @@
       "name": "下界合金头盔", "version": "1.16", "type": "防具",
       "tags": ["金属", "战斗", "稀有"], "world": "无",
       "note": "下界合金制的头盔。护住脑袋，能省不少血。",
-      "aliases": ["netherite_helmet"], "weight": 1,
+      "aliases": ["netherite_helmet"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "下界合金胸甲", "version": "1.16", "type": "防具",
       "tags": ["金属", "战斗", "稀有"], "world": "无",
       "note": "下界合金制的胸甲。最扛揍的一件。",
-      "aliases": ["netherite_chestplate"], "weight": 1,
+      "aliases": ["netherite_chestplate"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "下界合金护腿", "version": "1.16", "type": "防具",
       "tags": ["金属", "战斗", "稀有"], "world": "无",
       "note": "下界合金制的护腿。容易被忽略，但很有用。",
-      "aliases": ["netherite_leggings"], "weight": 1,
+      "aliases": ["netherite_leggings"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "下界合金靴子", "version": "1.16", "type": "防具",
       "tags": ["金属", "战斗", "稀有"], "world": "无",
       "note": "下界合金制的靴子。走路、摔落都靠它。",
-      "aliases": ["netherite_boots"], "weight": 1,
+      "aliases": ["netherite_boots"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -1855,35 +1855,35 @@
       "name": "生鳕鱼", "version": "1.13", "type": "食物",
       "tags": ["生物", "食物"], "world": "主世界",
       "note": "钓上来的那种小鱼。",
-      "aliases": ["raw_cod"], "weight": 1,
+      "aliases": ["raw_cod"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "熟鳕鱼", "version": "1.13", "type": "食物",
       "tags": ["生物", "食物", "烹饪"], "world": "无",
       "note": "烤过的鳕鱼。",
-      "aliases": ["cooked_cod"], "weight": 1,
+      "aliases": ["cooked_cod"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "生鲑鱼", "version": "1.13", "type": "食物",
       "tags": ["生物", "食物"], "world": "主世界",
       "note": "比鳕鱼大一点，也红一点。",
-      "aliases": ["raw_salmon"], "weight": 1,
+      "aliases": ["raw_salmon"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "熟鲑鱼", "version": "1.13", "type": "食物",
       "tags": ["生物", "食物", "烹饪"], "world": "无",
       "note": "烤过的鲑鱼。",
-      "aliases": ["cooked_salmon"], "weight": 1,
+      "aliases": ["cooked_salmon"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "河豚", "version": "1.13", "type": "食物",
       "tags": ["生物", "食物", "酿造"], "world": "主世界",
       "note": "能做水肺药水，直接吃会中毒。",
-      "aliases": ["pufferfish"], "weight": 1,
+      "aliases": ["pufferfish"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -1925,21 +1925,21 @@
       "name": "海带干", "version": "1.13", "type": "食物",
       "tags": ["植物", "食物"], "world": "主世界",
       "note": "海里割海带，熔炉里一烤就能吃。",
-      "aliases": ["dried_kelp"], "weight": 1,
+      "aliases": ["dried_kelp", "干海带"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "蜂蜜瓶", "version": "1.15", "type": "食物",
       "tags": ["生物", "食物"], "world": "无",
       "note": "拿瓶子对蜂巢一按就有了。",
-      "aliases": ["honey_bottle"], "weight": 1,
+      "aliases": ["honey_bottle"], "weight": 1.2,
       "crafted_from": ["玻璃瓶", "蜂蜜块"], "crafts_into": ["糖", "蜂蜜块"]
     },
     {
       "name": "发光浆果", "version": "1.17", "type": "食物",
       "tags": ["植物", "食物"], "world": "主世界",
       "note": "繁茂洞穴里会发光的果子。",
-      "aliases": ["glow_berries"], "weight": 1,
+      "aliases": ["glow_berries"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -1953,7 +1953,7 @@
       "name": "牛奶桶", "version": "远古", "type": "食物",
       "tags": ["生物", "食物", "存储"], "world": "无",
       "note": "喝一口清除所有状态效果。",
-      "aliases": ["milk_bucket"], "weight": 1,
+      "aliases": ["milk_bucket", "奶桶"], "weight": 1,
       "crafted_from": [], "crafts_into": ["蛋糕"]
     },
     {
@@ -1988,7 +1988,7 @@
       "name": "铜锭", "version": "1.17", "type": "材料",
       "tags": ["金属"], "world": "无",
       "note": "铜矿石烧出来的。",
-      "aliases": ["copper_ingot"], "weight": 1,
+      "aliases": ["copper_ingot"], "weight": 1.2,
       "crafted_from": ["铜块", "铜粒"], "crafts_into": ["刷子", "望远镜", "矛", "避雷针", "铜剑", "铜块", "铜头盔", "铜护腿", "铜斧", "铜栏杆", "铜活板门", "铜箱子", "铜粒", "铜胸甲", "铜链", "铜锄", "铜锹", "铜镐", "铜门", "铜靴子"]
     },
     {
@@ -2016,7 +2016,7 @@
       "name": "红石", "version": "远古", "type": "材料",
       "tags": ["红石", "矿物"], "world": "主世界",
       "note": "红石电路的心脏。",
-      "aliases": ["redstone"], "weight": 1,
+      "aliases": ["redstone", "红石粉"], "weight": 1,
       "crafted_from": ["红石块"], "crafts_into": ["侦测器", "发射器", "合成器", "投掷器", "指南针", "探测铁轨", "时钟", "活塞", "红石中继器", "红石块", "红石火把", "红石灯", "铜灯", "音符盒"]
     },
     {
@@ -2030,21 +2030,21 @@
       "name": "下界合金锭", "version": "1.16", "type": "材料",
       "tags": ["金属", "稀有"], "world": "无",
       "note": "远古残骸一路合成上来的终极材料。",
-      "aliases": ["netherite_ingot"], "weight": 1,
+      "aliases": ["netherite_ingot"], "weight": 1.2,
       "crafted_from": ["下界合金块", "下界合金碎片", "金锭"], "crafts_into": ["下界合金块"]
     },
     {
       "name": "下界合金碎片", "version": "1.16", "type": "材料",
       "tags": ["金属", "稀有"], "world": "无",
       "note": "远古残骸烧出来的碎片。",
-      "aliases": ["netherite_scrap"], "weight": 1,
+      "aliases": ["netherite_scrap"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["下界合金锭"]
     },
     {
       "name": "紫水晶碎片", "version": "1.17", "type": "材料",
       "tags": ["宝石"], "world": "主世界",
       "note": "敲紫水晶簇掉下来的。",
-      "aliases": ["amethyst_shard"], "weight": 1,
+      "aliases": ["amethyst_shard"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["望远镜", "紫水晶块", "遮光玻璃"]
     },
     {
@@ -2184,7 +2184,7 @@
       "name": "幻翼膜", "version": "1.13", "type": "材料",
       "tags": ["生物", "酿造"], "world": "主世界",
       "note": "幻翼掉的，修鞘翅全靠它。",
-      "aliases": ["phantom_membrane"], "weight": 1,
+      "aliases": ["phantom_membrane"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -2205,28 +2205,28 @@
       "name": "鹦鹉螺壳", "version": "1.13", "type": "材料",
       "tags": ["生物", "酿造"], "world": "主世界",
       "note": "溺尸掉的，做潮涌核心。",
-      "aliases": ["nautilus_shell"], "weight": 1,
+      "aliases": ["nautilus_shell"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["潮涌核心"]
     },
     {
       "name": "海洋之心", "version": "1.13", "type": "材料",
       "tags": ["生物", "稀有"], "world": "主世界",
       "note": "埋在藏宝图指的地方。",
-      "aliases": ["heart_of_the_sea"], "weight": 1,
+      "aliases": ["heart_of_the_sea"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["潮涌核心"]
     },
     {
       "name": "回响碎片", "version": "1.19", "type": "材料",
       "tags": ["生物", "稀有"], "world": "主世界",
       "note": "古城里捡的，能做回响罗盘。",
-      "aliases": ["echo_shard"], "weight": 1,
+      "aliases": ["echo_shard"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["追溯指针"]
     },
     {
       "name": "蜜脾", "version": "1.15", "type": "材料",
       "tags": ["生物", "建筑"], "world": "主世界",
       "note": "拿剪刀剪蜂巢就有。",
-      "aliases": ["honeycomb"], "weight": 1,
+      "aliases": ["honeycomb"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["切制铜台阶", "切制铜块", "切制铜楼梯", "蜂箱", "蜜脾块", "蜡烛", "铜傀儡像", "铜块", "铜栏杆", "铜格栅", "铜活板门", "铜灯", "铜灯笼", "铜箱子", "铜链", "铜门", "雕纹铜块"]
     },
     {
@@ -2275,7 +2275,7 @@
       "name": "荧光墨囊", "version": "1.17", "type": "材料",
       "tags": ["生物", "装饰"], "world": "主世界",
       "note": "发光鱿鱼掉的，让告示牌会发光。",
-      "aliases": ["glow_ink_sac"], "weight": 1,
+      "aliases": ["glow_ink_sac"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -2289,7 +2289,7 @@
       "name": "蛋", "version": "远古", "type": "材料",
       "tags": ["生物", "食物"], "world": "主世界",
       "note": "鸡下的蛋，也能砸出小鸡。",
-      "aliases": ["egg"], "weight": 1,
+      "aliases": ["egg", "鸡蛋", "蓝色鸡蛋", "棕色鸡蛋", "blue_egg", "brown_egg"], "weight": 1,
       "crafted_from": [], "crafts_into": ["南瓜派", "蛋糕"]
     },
     {
@@ -2303,7 +2303,7 @@
       "name": "弩", "version": "1.14", "type": "武器",
       "tags": ["木材", "战斗"], "world": "主世界",
       "note": "上弦之后可以端着走。",
-      "aliases": ["crossbow"], "weight": 1,
+      "aliases": ["crossbow"], "weight": 1.2,
       "crafted_from": ["木棍", "线", "绊线钩", "铁锭"], "crafts_into": []
     },
     {
@@ -2317,7 +2317,7 @@
       "name": "三叉戟", "version": "1.13", "type": "武器",
       "tags": ["金属", "战斗", "稀有"], "world": "主世界",
       "note": "溺尸手里的家伙，附上激流能飞天。",
-      "aliases": ["trident"], "weight": 1,
+      "aliases": ["trident"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -2331,7 +2331,7 @@
       "name": "海龟壳", "version": "1.13", "type": "防具",
       "tags": ["生物", "战斗"], "world": "无",
       "note": "戴上能多憋一会儿气。",
-      "aliases": ["turtle_helmet"], "weight": 1,
+      "aliases": ["turtle_helmet"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -2387,14 +2387,14 @@
       "name": "望远镜", "version": "1.17", "type": "工具",
       "tags": ["金属", "采集"], "world": "无",
       "note": "紫水晶加铜锭，能放大看很远。",
-      "aliases": ["spyglass"], "weight": 1,
+      "aliases": ["spyglass"], "weight": 1.2,
       "crafted_from": ["紫水晶碎片", "铜锭"], "crafts_into": []
     },
     {
       "name": "美西螈桶", "version": "1.17", "type": "工具",
       "tags": ["生物", "交通"], "world": "主世界",
       "note": "把六角恐龙装进桶里带走。",
-      "aliases": ["bucket_of_axolotl"], "weight": 1,
+      "aliases": ["bucket_of_axolotl"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -2527,7 +2527,7 @@
       "name": "滞留药水", "version": "1.13", "type": "药水",
       "tags": ["酿造", "稀有"], "world": "无",
       "note": "扔出去留一团药雾。",
-      "aliases": ["lingering_potion"], "weight": 1,
+      "aliases": ["lingering_potion"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -3535,70 +3535,70 @@
       "name": "锻造模板", "version": "1.20", "type": "材料",
       "tags": ["稀有", "金属"], "world": "无",
       "note": "十七种纹饰都叫这个名字。",
-      "aliases": ["smithing_template"], "weight": 1,
+      "aliases": ["smithing_template", "镶铆锻造模板", "涡流锻造模板"], "weight": 1.2,
       "crafted_from": ["下界岩", "圆石", "旋风棒", "末地石", "海晶石", "深板岩圆石", "砂岩", "紫珀块", "苔石", "钻石", "铜块", "陶瓦", "黑石"], "crafts_into": []
     },
     {
       "name": "饰纹陶罐", "version": "1.20", "type": "方块",
       "tags": ["装饰", "稀有"], "world": "主世界",
       "note": "考古挖出来的罐子，能装陶片。",
-      "aliases": ["decorated_pot"], "weight": 1,
+      "aliases": ["decorated_pot"], "weight": 1.2,
       "crafted_from": ["红砖"], "crafts_into": []
     },
     {
       "name": "纹样陶片", "version": "1.20", "type": "材料",
       "tags": ["装饰", "稀有"], "world": "主世界",
       "note": "二十种纹样都算它，猜「纹样陶片」或「陶片」都算对。",
-      "aliases": ["陶片", "垂钓纹样陶片", "弓箭纹样陶片", "举臂纹样陶片", "利刃纹样陶片", "佳酿纹样陶片", "烈焰纹样陶片", "危机纹样陶片", "探险纹样陶片", "挚友纹样陶片", "爱心纹样陶片", "心碎纹样陶片", "狼嚎纹样陶片", "采矿纹样陶片", "悲恸纹样陶片", "富饶纹样陶片", "珍宝纹样陶片", "麦捆纹样陶片", "树荫纹样陶片", "头颅纹样陶片", "嗅探纹样陶片"], "weight": 1,
+      "aliases": ["陶片", "垂钓纹样陶片", "弓箭纹样陶片", "举臂纹样陶片", "利刃纹样陶片", "佳酿纹样陶片", "烈焰纹样陶片", "危机纹样陶片", "探险纹样陶片", "挚友纹样陶片", "爱心纹样陶片", "心碎纹样陶片", "狼嚎纹样陶片", "采矿纹样陶片", "悲恸纹样陶片", "富饶纹样陶片", "珍宝纹样陶片", "麦捆纹样陶片", "树荫纹样陶片", "头颅纹样陶片", "嗅探纹样陶片", "涡流纹样陶片", "旋风纹样陶片", "刮削纹样陶片"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "刷子", "version": "1.20", "type": "工具",
       "tags": ["装饰", "采集"], "world": "无",
       "note": "刷可疑的沙子、沙砾用。",
-      "aliases": ["brush"], "weight": 1,
+      "aliases": ["brush"], "weight": 1.2,
       "crafted_from": ["木棍", "羽毛", "铜锭"], "crafts_into": []
     },
     {
       "name": "嗅探兽蛋", "version": "1.20", "type": "方块",
       "tags": ["生物", "稀有"], "world": "主世界",
       "note": "暖水海底埋着的蛋，孵出嗅探兽。",
-      "aliases": ["sniffer_egg"], "weight": 1,
+      "aliases": ["sniffer_egg"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "火把花", "version": "1.20", "type": "方块",
       "tags": ["植物", "装饰"], "world": "主世界",
       "note": "嗅探兽从土里挖出来的花。",
-      "aliases": ["torchflower"], "weight": 1,
+      "aliases": ["torchflower"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["染料", "谜之炖菜"]
     },
     {
       "name": "火把花种子", "version": "1.20", "type": "材料",
       "tags": ["植物", "采集"], "world": "主世界",
       "note": "种下去能长火把花。",
-      "aliases": ["torchflower_seeds"], "weight": 1,
+      "aliases": ["torchflower_seeds"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "瓶子草", "version": "1.20", "type": "方块",
       "tags": ["植物", "装饰"], "world": "主世界",
       "note": "两格高的紫色植物。",
-      "aliases": ["pitcher_plant"], "weight": 1,
+      "aliases": ["pitcher_plant"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["染料"]
     },
     {
       "name": "瓶子草荚果", "version": "1.20", "type": "材料",
       "tags": ["植物", "采集"], "world": "主世界",
       "note": "种下去能长瓶子草。",
-      "aliases": ["pitcher_pod"], "weight": 1,
+      "aliases": ["pitcher_pod"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "竹马赛克", "version": "1.20", "type": "方块",
       "tags": ["植物", "建筑"], "world": "无",
       "note": "竹子拼出来的花纹木板。",
-      "aliases": ["bamboo_mosaic"], "weight": 1,
+      "aliases": ["bamboo_mosaic"], "weight": 1.2,
       "crafted_from": ["竹台阶"], "crafts_into": ["竹马赛克台阶", "竹马赛克楼梯"]
     },
     {
@@ -3619,14 +3619,14 @@
       "name": "泥巴", "version": "1.19", "type": "方块",
       "tags": ["地形", "建筑"], "world": "主世界",
       "note": "红树林沼泽里挖的，能烧成泥砖。",
-      "aliases": ["mud"], "weight": 1,
+      "aliases": ["mud"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["沾泥的红树根"]
     },
     {
       "name": "泥砖", "version": "1.19", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "泥巴烧出来的砖。",
-      "aliases": ["mud_bricks"], "weight": 1,
+      "aliases": ["mud_bricks"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["泥砖台阶", "泥砖墙", "泥砖楼梯"]
     },
     {
@@ -3647,147 +3647,147 @@
       "name": "蛙明灯", "version": "1.19", "type": "方块",
       "tags": ["生物", "照明"], "world": "主世界",
       "note": "青蛙吃岩浆怪掉的光源，赭黄 / 珠光 / 青翠三种都算它。",
-      "aliases": ["赭黄蛙明灯", "珠光蛙明灯", "青翠蛙明灯"], "weight": 1,
+      "aliases": ["赭黄蛙明灯", "珠光蛙明灯", "青翠蛙明灯"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "追溯指针", "version": "1.19", "type": "工具",
       "tags": ["装饰", "稀有"], "world": "无",
       "note": "能带你找回上次死亡的地方。",
-      "aliases": ["recovery_compass"], "weight": 1,
+      "aliases": ["recovery_compass"], "weight": 1.2,
       "crafted_from": ["回响碎片", "指南针"], "crafts_into": []
     },
     {
       "name": "沾泥的红树根", "version": "1.19", "type": "方块",
       "tags": ["植物", "装饰"], "world": "主世界",
       "note": "红树根裹上了一层泥。",
-      "aliases": ["muddy_mangrove_roots"], "weight": 1,
+      "aliases": ["muddy_mangrove_roots"], "weight": 1.2,
       "crafted_from": ["泥巴", "红树根"], "crafts_into": []
     },
     {
       "name": "避雷针", "version": "1.17", "type": "方块",
       "tags": ["金属", "装饰"], "world": "无",
       "note": "把雷引到它身上，别烧房子。",
-      "aliases": ["lightning_rod"], "weight": 1,
+      "aliases": ["lightning_rod", "斑驳避雷针", "锈蚀避雷针", "氧化避雷针"], "weight": 1.2,
       "crafted_from": ["铜锭"], "crafts_into": []
     },
     {
       "name": "滴水石块", "version": "1.17", "type": "方块",
       "tags": ["石材", "地形"], "world": "主世界",
       "note": "钟乳石洞里的那种石头。",
-      "aliases": ["dripstone_block"], "weight": 1,
+      "aliases": ["dripstone_block"], "weight": 1.2,
       "crafted_from": ["滴水石锥"], "crafts_into": []
     },
     {
       "name": "滴水石锥", "version": "1.17", "type": "方块",
       "tags": ["石材", "地形"], "world": "主世界",
       "note": "会滴水、还会扎人的尖石头。",
-      "aliases": ["pointed_dripstone"], "weight": 1,
+      "aliases": ["pointed_dripstone"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["滴水石块"]
     },
     {
       "name": "山羊角", "version": "1.17", "type": "材料",
       "tags": ["生物", "稀有"], "world": "主世界",
       "note": "山羊撞墙撞掉的，吹起来很响。",
-      "aliases": ["goat_horn"], "weight": 1,
+      "aliases": ["goat_horn"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "紫水晶簇", "version": "1.17", "type": "方块",
       "tags": ["宝石", "装饰"], "world": "主世界",
       "note": "紫水晶母岩上长满的那种。",
-      "aliases": ["amethyst_cluster"], "weight": 1,
+      "aliases": ["amethyst_cluster"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "发光地衣", "version": "1.17", "type": "方块",
       "tags": ["植物", "照明"], "world": "主世界",
       "note": "洞里会发微光的苔藓。",
-      "aliases": ["glow_lichen"], "weight": 1,
+      "aliases": ["glow_lichen"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "覆地苔藓", "version": "1.17", "type": "方块",
       "tags": ["植物", "装饰"], "world": "主世界",
       "note": "铺在地上的薄薄一层苔藓。",
-      "aliases": ["moss_carpet"], "weight": 1,
+      "aliases": ["moss_carpet"], "weight": 1.2,
       "crafted_from": ["苔藓块"], "crafts_into": []
     },
     {
       "name": "重生锚", "version": "1.16", "type": "方块",
       "tags": ["稀有", "照明"], "world": "下界",
       "note": "在下界设重生点，得用荧石充电。",
-      "aliases": ["respawn_anchor"], "weight": 1,
+      "aliases": ["respawn_anchor"], "weight": 1.2,
       "crafted_from": ["哭泣的黑曜石"], "crafts_into": []
     },
     {
       "name": "绯红菌", "version": "1.16", "type": "方块",
       "tags": ["植物", "装饰"], "world": "下界",
       "note": "绯红森林里的小红菌。",
-      "aliases": ["crimson_fungus"], "weight": 1,
+      "aliases": ["crimson_fungus"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "诡异菌", "version": "1.16", "type": "方块",
       "tags": ["植物", "装饰"], "world": "下界",
       "note": "诡异森林里的小蓝菌。",
-      "aliases": ["warped_fungus"], "weight": 1,
+      "aliases": ["warped_fungus"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["诡异菌钓竿"]
     },
     {
       "name": "下界苗", "version": "1.16", "type": "方块",
       "tags": ["植物", "装饰"], "world": "下界",
       "note": "下界土上长的小芽。",
-      "aliases": ["nether_sprouts"], "weight": 1,
+      "aliases": ["nether_sprouts"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "甜浆果", "version": "1.14", "type": "食物",
       "tags": ["植物", "食物"], "world": "主世界",
       "note": "摘一颗会被扎，但能吃。",
-      "aliases": ["sweet_berries"], "weight": 1,
+      "aliases": ["sweet_berries"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "谜之炖菜", "version": "1.14", "type": "食物",
       "tags": ["植物", "食物", "烹饪"], "world": "无",
       "note": "吃什么效果全看放的花。",
-      "aliases": ["suspicious_stew"], "weight": 1,
+      "aliases": ["suspicious_stew"], "weight": 1.2,
       "crafted_from": ["兰花", "凋灵玫瑰", "棕色蘑菇", "滨菊", "火把花", "眼眸花", "矢车菊", "碗", "红色蘑菇", "绒球葱", "蒲公英", "郁金香", "金蒲公英", "铃兰"], "crafts_into": []
     },
     {
       "name": "铃兰", "version": "1.14", "type": "方块",
       "tags": ["植物", "装饰"], "world": "主世界",
       "note": "白色的小铃铛花。",
-      "aliases": ["lily_of_the_valley"], "weight": 1,
+      "aliases": ["lily_of_the_valley"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["染料", "谜之炖菜"]
     },
     {
       "name": "矢车菊", "version": "1.14", "type": "方块",
       "tags": ["植物", "装饰"], "world": "主世界",
       "note": "蓝色的小花，能做蓝色染料。",
-      "aliases": ["cornflower"], "weight": 1,
+      "aliases": ["cornflower"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["染料", "谜之炖菜"]
     },
     {
       "name": "凋灵玫瑰", "version": "1.14", "type": "方块",
       "tags": ["植物", "装饰"], "world": "主世界",
       "note": "凋灵踩过的地方长出来的。",
-      "aliases": ["wither_rose"], "weight": 1,
+      "aliases": ["wither_rose"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["染料", "谜之炖菜"]
     },
     {
       "name": "海龟蛋", "version": "1.13", "type": "方块",
       "tags": ["生物", "装饰"], "world": "主世界",
       "note": "沙滩上会孵出小海龟。",
-      "aliases": ["turtle_egg"], "weight": 1,
+      "aliases": ["turtle_egg"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "珊瑚块", "version": "1.13", "type": "方块",
       "tags": ["植物", "装饰"], "world": "主世界",
       "note": "管珊瑚 / 脑纹 / 气泡 / 火 / 鹿角，五种都算它。",
-      "aliases": ["管珊瑚块", "脑纹珊瑚块", "气泡珊瑚块", "火珊瑚块", "鹿角珊瑚块"], "weight": 1,
+      "aliases": ["管珊瑚块", "脑纹珊瑚块", "气泡珊瑚块", "火珊瑚块", "鹿角珊瑚块"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -3899,7 +3899,7 @@
       "name": "水肺药水", "version": "1.13", "type": "药水",
       "tags": ["酿造", "稀有"], "world": "无",
       "note": "水肺药水：水下也能呼吸。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -3913,7 +3913,7 @@
       "name": "缓降药水", "version": "1.13", "type": "药水",
       "tags": ["酿造", "稀有"], "world": "无",
       "note": "缓降药水：摔下来不会掉血。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -3969,14 +3969,14 @@
       "name": "切制砂岩", "version": "1.13", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "砂岩切出来的整齐方块。",
-      "aliases": ["cut_sandstone"], "weight": 1,
+      "aliases": ["cut_sandstone"], "weight": 1.2,
       "crafted_from": ["砂岩"], "crafts_into": ["切制砂岩台阶", "砂岩楼梯"]
     },
     {
       "name": "平滑砂岩", "version": "1.13", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "表面磨平的砂岩。",
-      "aliases": ["smooth_sandstone"], "weight": 1,
+      "aliases": ["smooth_sandstone"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["平滑砂岩台阶", "平滑砂岩楼梯"]
     },
     {
@@ -3990,14 +3990,14 @@
       "name": "切制红砂岩", "version": "1.13", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "红砂岩切出来的整齐方块。",
-      "aliases": ["cut_red_sandstone"], "weight": 1,
+      "aliases": ["cut_red_sandstone"], "weight": 1.2,
       "crafted_from": ["红砂岩"], "crafts_into": ["切制红砂岩台阶", "红砂岩楼梯"]
     },
     {
       "name": "平滑红砂岩", "version": "1.13", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "表面磨平的红砂岩。",
-      "aliases": ["smooth_red_sandstone"], "weight": 1,
+      "aliases": ["smooth_red_sandstone"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["平滑红砂岩台阶", "平滑红砂岩楼梯"]
     },
     {
@@ -4046,49 +4046,49 @@
       "name": "深板岩圆石", "version": "1.17", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "深板岩挖出来的碎石块。",
-      "aliases": ["cobbled_deepslate"], "weight": 1,
+      "aliases": ["cobbled_deepslate"], "weight": 1.2,
       "crafted_from": [], "crafts_into": ["深板岩圆石台阶", "深板岩圆石墙", "深板岩圆石楼梯", "熔炉", "矛", "石剑", "石斧", "石锄", "石锹", "石镐", "磨制深板岩", "酿造台", "锻造模板"]
     },
     {
       "name": "磨制深板岩", "version": "1.17", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "磨平的深板岩。",
-      "aliases": ["polished_deepslate"], "weight": 1,
+      "aliases": ["polished_deepslate"], "weight": 1.2,
       "crafted_from": ["深板岩圆石"], "crafts_into": ["深板岩砖", "磨制深板岩台阶", "磨制深板岩墙", "磨制深板岩楼梯"]
     },
     {
       "name": "深板岩砖", "version": "1.17", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "深板岩切成的砖。",
-      "aliases": ["deepslate_bricks"], "weight": 1,
+      "aliases": ["deepslate_bricks"], "weight": 1.2,
       "crafted_from": ["磨制深板岩"], "crafts_into": ["深板岩瓦", "深板岩砖台阶", "深板岩砖墙", "深板岩砖楼梯"]
     },
     {
       "name": "裂纹深板岩砖", "version": "1.17", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "裂了缝的深板岩砖。",
-      "aliases": ["cracked_deepslate_bricks"], "weight": 1,
+      "aliases": ["cracked_deepslate_bricks"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "雕纹深板岩", "version": "1.17", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "雕了图案的深板岩。",
-      "aliases": ["chiseled_deepslate"], "weight": 1,
+      "aliases": ["chiseled_deepslate"], "weight": 1.2,
       "crafted_from": ["深板岩圆石台阶"], "crafts_into": []
     },
     {
       "name": "深板岩瓦", "version": "1.17", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "深板岩切成的小瓦片。",
-      "aliases": ["deepslate_tiles"], "weight": 1,
+      "aliases": ["deepslate_tiles"], "weight": 1.2,
       "crafted_from": ["深板岩砖"], "crafts_into": ["深板岩瓦台阶", "深板岩瓦墙", "深板岩瓦楼梯"]
     },
     {
       "name": "裂纹深板岩瓦", "version": "1.17", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "裂了缝的深板岩瓦。",
-      "aliases": ["cracked_deepslate_tiles"], "weight": 1,
+      "aliases": ["cracked_deepslate_tiles"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -4109,7 +4109,7 @@
       "name": "石英砖", "version": "1.14", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "石英切出来的砖。",
-      "aliases": ["quartz_bricks"], "weight": 1,
+      "aliases": ["quartz_bricks"], "weight": 1.2,
       "crafted_from": ["石英块"], "crafts_into": []
     },
     {
@@ -4151,56 +4151,56 @@
       "name": "裂纹下界砖块", "version": "1.16", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "裂了缝的下界砖。",
-      "aliases": ["cracked_nether_bricks"], "weight": 1,
+      "aliases": ["cracked_nether_bricks"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "雕纹下界砖块", "version": "1.16", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "雕了图案的下界砖。",
-      "aliases": ["chiseled_nether_bricks"], "weight": 1,
+      "aliases": ["chiseled_nether_bricks"], "weight": 1.2,
       "crafted_from": ["下界砖台阶"], "crafts_into": []
     },
     {
       "name": "磨制玄武岩", "version": "1.16", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "磨平的玄武岩。",
-      "aliases": ["polished_basalt"], "weight": 1,
+      "aliases": ["polished_basalt"], "weight": 1.2,
       "crafted_from": ["玄武岩"], "crafts_into": []
     },
     {
       "name": "磨制黑石", "version": "1.16", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "磨平的黑石。",
-      "aliases": ["polished_blackstone"], "weight": 1,
+      "aliases": ["polished_blackstone"], "weight": 1.2,
       "crafted_from": ["黑石"], "crafts_into": ["磨制黑石压力板", "磨制黑石台阶", "磨制黑石墙", "磨制黑石按钮", "磨制黑石楼梯", "磨制黑石砖"]
     },
     {
       "name": "磨制黑石砖", "version": "1.16", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "磨制黑石切成的砖。",
-      "aliases": ["polished_blackstone_bricks"], "weight": 1,
+      "aliases": ["polished_blackstone_bricks"], "weight": 1.2,
       "crafted_from": ["磨制黑石"], "crafts_into": ["磨制黑石砖台阶", "磨制黑石砖墙", "磨制黑石砖楼梯"]
     },
     {
       "name": "雕纹磨制黑石", "version": "1.16", "type": "方块",
       "tags": ["石材", "建筑"], "world": "无",
       "note": "雕了图案的磨制黑石。",
-      "aliases": ["chiseled_polished_blackstone"], "weight": 1,
+      "aliases": ["chiseled_polished_blackstone"], "weight": 1.2,
       "crafted_from": ["磨制黑石台阶"], "crafts_into": []
     },
     {
       "name": "镶金黑石", "version": "1.16", "type": "方块",
       "tags": ["石材", "装饰"], "world": "无",
       "note": "黑石里镶着金粒。",
-      "aliases": ["gilded_blackstone"], "weight": 1,
+      "aliases": ["gilded_blackstone"], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "切制铜块", "version": "1.17", "type": "方块",
       "tags": ["金属", "建筑"], "world": "无",
       "note": "铜块切出来的方块，会慢慢氧化。",
-      "aliases": ["cut_copper"], "weight": 1,
+      "aliases": ["cut_copper", "斑驳的切制铜块", "锈蚀的切制铜块", "氧化的切制铜块", "涂蜡的切制铜块", "涂蜡的斑驳切制铜块", "涂蜡的锈蚀切制铜块", "涂蜡的氧化切制铜块"], "weight": 1.2,
       "crafted_from": ["蜜脾", "铜块"], "crafts_into": ["切制铜台阶", "切制铜楼梯"]
     },
     {
@@ -4690,21 +4690,21 @@
       "name": "牛", "version": "远古", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "挤奶、吃肉都靠它。",
-      "aliases": [], "weight": 1,
+      "aliases": ["温带牛", "寒带牛", "热带牛", "temperate_cow", "cold_cow", "warm_cow"], "weight": 1,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "猪", "version": "远古", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "骑上鞍再挂根胡萝卜钓竿。",
-      "aliases": [], "weight": 1,
+      "aliases": ["温带猪", "寒带猪", "热带猪", "temperate_pig", "cold_pig", "warm_pig"], "weight": 1,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "鸡", "version": "远古", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "下蛋，掉羽毛。",
-      "aliases": [], "weight": 1,
+      "aliases": ["温带鸡", "寒带鸡", "热带鸡", "temperate_chicken", "cold_chicken", "warm_chicken"], "weight": 1,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -4753,21 +4753,21 @@
       "name": "行商羊驼", "version": "1.14", "type": "生物",
       "tags": ["中立"], "world": "主世界",
       "note": "跟着流浪商人到处跑。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "狼", "version": "远古", "type": "生物",
       "tags": ["中立", "可驯服"], "world": "主世界",
       "note": "喂骨头就跟你走。",
-      "aliases": [], "weight": 1,
+      "aliases": ["苍狼", "森林狼", "灰狼", "黑狼", "栗色狼", "赭红狼", "斑点狼", "条纹狼", "雪狼"], "weight": 1,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "猫", "version": "1.14", "type": "生物",
       "tags": ["中立", "可驯服"], "world": "主世界",
       "note": "会抓苦力怕的尾巴。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -4795,77 +4795,77 @@
       "name": "海豚", "version": "1.13", "type": "生物",
       "tags": ["中立"], "world": "主世界",
       "note": "跟着船游，会带你找宝藏。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "海龟", "version": "1.13", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "会回沙滩下蛋。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "美西螈", "version": "1.17", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "繁茂洞穴里的六角恐龙。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "青蛙", "version": "1.19", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "吃小岩浆怪会掉蛙明灯。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "蝌蚪", "version": "1.19", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "青蛙的小时候。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "山羊", "version": "1.17", "type": "生物",
       "tags": ["中立"], "world": "主世界",
       "note": "会撞人，也会掉山羊角。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "嗅探兽", "version": "1.20", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "从土里挖出远古种子。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "骆驼", "version": "1.20", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "能坐两个人，还会冲刺。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "蜜蜂", "version": "1.15", "type": "生物",
       "tags": ["中立"], "world": "主世界",
       "note": "采蜜，也会蜇人。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "狐狸", "version": "1.14", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "会叼着东西跑。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "熊猫", "version": "1.14", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "吃竹子，偶尔打喷嚏。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -4886,21 +4886,21 @@
       "name": "发光鱿鱼", "version": "1.17", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "会发光的深海鱿鱼。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "鳕鱼", "version": "1.13", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "最常见的鱼。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "鲑鱼", "version": "1.13", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "红色的大鱼。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -4914,7 +4914,7 @@
       "name": "流浪商人", "version": "1.14", "type": "生物",
       "tags": ["被动", "稀有"], "world": "主世界",
       "note": "牵着羊驼到处做生意。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -5019,35 +5019,35 @@
       "name": "猪灵", "version": "1.16", "type": "生物",
       "tags": ["中立"], "world": "下界",
       "note": "喜欢金锭，别在它面前挖金块。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "猪灵蛮兵", "version": "1.16", "type": "生物",
       "tags": ["敌对"], "world": "下界",
       "note": "堡垒里的打手。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "疣猪兽", "version": "1.16", "type": "生物",
       "tags": ["敌对"], "world": "下界",
       "note": "会把你顶飞。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "僵尸疣猪兽", "version": "1.16", "type": "生物",
       "tags": ["敌对", "亡灵"], "world": "下界",
       "note": "疣猪兽去了主世界就变这样。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
       "name": "炽足兽", "version": "1.16", "type": "生物",
       "tags": ["被动"], "world": "下界",
       "note": "能在岩浆上走。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -5068,7 +5068,7 @@
       "name": "溺尸", "version": "1.13", "type": "生物",
       "tags": ["敌对", "亡灵"], "world": "主世界",
       "note": "水里的僵尸，可能拿三叉戟。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -5082,7 +5082,7 @@
       "name": "幻翼", "version": "1.13", "type": "生物",
       "tags": ["敌对", "亡灵"], "world": "主世界",
       "note": "你三天没睡它就来了。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -5124,7 +5124,7 @@
       "name": "掠夺者", "version": "1.14", "type": "生物",
       "tags": ["敌对"], "world": "主世界",
       "note": "拿弩的袭击者。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -5152,7 +5152,7 @@
       "name": "劫掠兽", "version": "1.14", "type": "生物",
       "tags": ["敌对", "稀有"], "world": "主世界",
       "note": "袭击里的大家伙。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -5180,7 +5180,7 @@
       "name": "监守者", "version": "1.19", "type": "生物",
       "tags": ["敌对", "稀有"], "world": "主世界",
       "note": "古城里的瞎子 boss。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     },
     {
@@ -5208,7 +5208,7 @@
       "name": "悦灵", "version": "1.19", "type": "生物",
       "tags": ["被动"], "world": "主世界",
       "note": "会帮你捡东西的小精灵。",
-      "aliases": [], "weight": 1,
+      "aliases": [], "weight": 1.2,
       "crafted_from": [], "crafts_into": []
     }
   ]

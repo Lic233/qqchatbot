@@ -5,6 +5,10 @@
 * **剑从锻造来**：``forge_new.NewForge`` 收工回调 ``record_forge`` 把这一把
   （刀型 / 图案 / 三围 / 磨损 / 价值）登记进剑库。银币照旧全额进余额，
   剑是**额外**留下的装备，剑库落盘 ``data/pet_swords_official.json``。
+* **剑库只收帕鲁合金的刀**：材料不是 ``forge_new.ADVENTURE_MATERIAL``（帕鲁合金）
+  的一律不入库、不显示、不能装备；``swords_of`` / ``equipped_sword`` /
+  ``_library_panel`` 都按这一条过滤，老存档里别的材料的刀等于不存在。
+  所以「能进剑库」和「能去探险」是同一件事。
 * **肉鸽结构**：8 个位面 × 5 层 = 40 层。每层刷 2~3 条分支，每条分支都是
   明码标价的（面板上直接写“这条路会碰到什么怪 / 什么事件”）；有的分支只给
   打怪和精英，有的才有休整和事件 —— 走哪条自己挑。
@@ -32,7 +36,7 @@ from __future__ import annotations
 import math
 
 from .base import *  # noqa: F401,F403
-from .forge_new import PATTERN_MULTIPLIER, wear_grade
+from .forge_new import ADVENTURE_MATERIAL, PATTERN_MULTIPLIER, wear_grade
 from .pet_sword_data import (
     CHALLENGE_BOSSES,
     CHALLENGE_BY_KEY,
@@ -154,7 +158,8 @@ SESSION_TTL = 2 * 60 * 60
 
 NO_PANEL_REPLY = "这张面板翻篇了，发「宠物 冒险」重新唤一张吧。"
 STALE_REPLY = "这条面板已经用过了，看最新那条吧。"
-NO_SWORD_REPLY = "剑库还是空的。先发「锻造」做一把剑 —— 收工后它会自己进剑库。"
+NO_SWORD_REPLY = (f"剑库还是空的 —— 发「锻造」买一块{ADVENTURE_MATERIAL}做一把刀"
+                  f"（剑库只收{ADVENTURE_MATERIAL}打的刀）。")
 
 # 战斗里每次行动最多展示几个招式按钮（面板最多 5 行，留一行给道具/撤退）
 SHOW_MOVES = MOVE_SLOTS
@@ -272,6 +277,16 @@ def sword_name(sword: dict) -> str:
     knife = str(sword.get("knife") or "剑")
     pattern = str(sword.get("pattern") or "").strip()
     return f"{knife} · {pattern}" if pattern else knife
+
+
+def sword_material(sword: dict) -> str:
+    """这把刀是哪种材料打的（老存档没记就显示「不明材料」，同样进不了剑库）。"""
+    return str(sword.get("material") or "").strip() or "不明材料"
+
+
+def adventure_ready(sword: dict) -> bool:
+    """能不能进剑库、能不能去探险：只有帕鲁合金打的刀可以。"""
+    return sword_material(sword) == ADVENTURE_MATERIAL
 
 
 def plane_title(plane: int, floor: int) -> str:
@@ -419,7 +434,13 @@ class SwordAdventure:
 
     # ---- 剑库 ----
     def swords_of(self, user_id: str) -> list[dict]:
-        swords = list(self.user(user_id)["swords"].values())
+        """剑库里的刀：**只认帕鲁合金打的**（别的料压根不入库，见 ``record_forge``）。
+
+        这里再过滤一道是防老存档 / 手动改档：历史数据里可能还躺着别的材料的刀，
+        它们不显示、也不能装备。
+        """
+        swords = [sword for sword in self.user(user_id)["swords"].values()
+                  if adventure_ready(sword)]
         return sorted(
             swords,
             key=lambda sword: (attack_of(sword), int(sword.get("value") or 0)),
@@ -430,10 +451,15 @@ class SwordAdventure:
         record = self.user(user_id)
         swords = record["swords"]
         sword = swords.get(str(record.get("equipped") or ""))
+        if sword is not None and not adventure_ready(sword):
+            # 手里这把是别的材料的（老存档），剑库不收，当没装备
+            sword = None
         if sword is None and swords:
-            sword = max(swords.values(), key=attack_of)
-            record["equipped"] = str(sword["id"])
-            self._save()
+            usable = [item for item in swords.values() if adventure_ready(item)]
+            if usable:
+                sword = max(usable, key=attack_of)
+                record["equipped"] = str(sword["id"])
+                self._save()
         return dict(sword) if sword else None
 
     def _set_sword_sharp(self, user: str, sword_id: str, sharp: int) -> int:
@@ -456,23 +482,31 @@ class SwordAdventure:
         return f"{int(time.time() * 1000) % 10 ** 8:08x}"
 
     def record_forge(self, session, score: int, value: int) -> dict | None:
-        """``NewForge`` 收工回调：把这一把登记进剑库。"""
+        """``NewForge`` 收工回调：把这一把登记进剑库。
+
+        **只收帕鲁合金打的刀**：别的材料不入库（返回 None），玩家照旧拿全额银币，
+        锻造结果里也不会出现「已经放进剑库」那句。
+        """
         user = str(getattr(session, "user", "") or "")
         knife = str(getattr(session, "knife", "") or "")
         pattern = str(getattr(session, "pattern", "") or "")
         attrs = list(getattr(session, "attrs", []) or [])
         if not user or not knife or not pattern or len(attrs) != 3:
             return None
+        material_name = str(getattr(getattr(session, "material", None), "name", "") or "")
+        if material_name.strip() != ADVENTURE_MATERIAL:
+            log(f"{SWORD_LOG} {user[:8]}… {material_name or '不明材料'}的{knife}"
+                f"不入库（剑库只收{ADVENTURE_MATERIAL}）")
+            return None
         wear = float(getattr(session, "wear", 0.0) or 0.0)
         grade, multiplier = wear_grade(wear)
         cap = sharp_cap(multiplier)
         record = self.user(user)
-        material = getattr(session, "material", None)
         sword = {
             "id": self._new_id(list(record["swords"])),
             "knife": knife,
             "pattern": pattern,
-            "material": str(getattr(material, "name", "") or ""),
+            "material": material_name.strip(),
             "attrs": [int(attr) for attr in attrs],
             "score": int(score),
             "value": int(value),
@@ -748,6 +782,8 @@ class SwordAdventure:
             if len(swords) > SHOW_SWORDS:
                 lines.append(f"还有 {len(swords) - SHOW_SWORDS} 把没列出来"
                              f"（剑库最多留 {MAX_SWORDS} 把）。")
+            lines.append(f"剑库只收{ADVENTURE_MATERIAL}打的刀 —— "
+                         "别的材料锻出来只结银币，不进库。")
         pairs = []
         for index, sword in enumerate(swords[:SHOW_SWORDS]):
             label = f"{circled(index)}{sword['knife']}"
@@ -760,13 +796,16 @@ class SwordAdventure:
         return {"text": "\n".join(lines), "rows": rows}
 
     def _equip(self, state: Panel, sword_id: str) -> dict:
-        """剑库换剑。本局已经开打的话，这一趟仍然用开局那把（不中途换武器）。"""
+        """剑库换剑。本局已经开打的话，这一趟仍然用开局那把（不中途换武器）。
+
+        剑库只收帕鲁合金的刀，所以别的材料的 id（老面板 / 老存档）一律当没有。
+        """
         record = self.user(state.user)
-        if sword_id not in record["swords"]:
-            return self._say("剑库里没这一把，可能已经折成银币了。")
+        sword = record["swords"].get(str(sword_id))
+        if sword is None or not adventure_ready(sword):
+            return self._say(f"剑库里没有这一把了 —— 剑库只收{ADVENTURE_MATERIAL}的刀。")
         record["equipped"] = sword_id
         self._save()
-        sword = record["swords"][sword_id]
         lead = f"换上了 **{sword_name(sword)}**（锋锐 {attack_of(sword)}）。"
         if record.get("run"):
             lead += "（本局已经开打，这一趟还是用开局那把剑）"
@@ -826,8 +865,9 @@ class SwordAdventure:
         saves = record.get("saves") or []
         used = sum(1 for item in saves if isinstance(item, dict))
         lines.append(f"存档 {used}/{SAVE_SLOTS} · 「哦鲸鲸大挑战」用通关存档挑战三位首领")
-        if not sword:
-            lines.append("先去「锻造」做一把剑，再回来开塔。")
+        if sword is None:
+            # 空库上面已经写过 NO_SWORD_REPLY，这里不再重复
+            pass
         else:
             lines.append("一趟从位面1的第1层开始，走到底要穿过 8 个位面。")
         rows = [

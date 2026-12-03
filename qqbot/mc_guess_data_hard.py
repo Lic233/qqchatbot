@@ -10,17 +10,17 @@ JSON 结构与 ``mc_guess_easy.json`` 一样（items 数组），另外多两块
     {
       "late_versions": ["1.20.5", ..., "1.21.11", "26.1", "26.2", "26.3"],
       "version_names": {"1.21": "棘巧试炼", "26.1": "小鬼当家", ...},
-      "items": [ ... ],
-      "legacy_aliases": {"猪": ["温带猪", "寒带猪", "热带猪"], ...}
+      "items": [ ... ]
     }
-
-``legacy_aliases`` 用来把新版本里多出来的写法挂到**老条目**上（不在新题库里
-另开一条），比如「温带猪」→ 老题库的「猪」、「斑驳的铜块」→「铜块」。
 
 **同一种东西只收一条**（和「挽具」16 色算一条是一个思路）：七种材质的矛合成
 「矛」，寒带 / 热带 / 温带的猪牛羊鸡并回老题库的「猪 / 牛 / 鸡」，蓝色 / 棕色
-鸡蛋并回「蛋」；铜方块的氧化 / 涂蜡变体全部写成别名 —— 不然题库里会有好几条
-几乎一样的答案互相干扰。
+鸡蛋并回「蛋」；铜方块的氧化 / 涂蜡变体全部写成 ``aliases`` —— 不然题库里会有
+好几条几乎一样的答案互相干扰。
+
+给**老条目**加新版本的叫法（「温带猪」→「猪」、「斑驳的铜块」→「铜块」）也直接
+写在 ``mc_guess_easy.json`` 那条的 ``aliases`` 里 —— 两边共用一份查表，
+所以简单模式同样认得这些写法。
 """
 from __future__ import annotations
 
@@ -74,18 +74,6 @@ VERSION_NAMES_HARD = {**VERSION_NAMES, **_NAMES_RAW}
 EXTRA_ITEMS = load_items(_BANK_PATH, COLORS, _PAYLOAD)
 HARD_ITEMS = ITEMS + EXTRA_ITEMS
 
-# 老物品在新版本里多出来的写法：不新增条目，只把别名挂到老条目上
-LEGACY_ALIASES: dict[str, tuple[str, ...]] = {}
-_LEGACY_RAW = _PAYLOAD.get("legacy_aliases") or {}
-if not isinstance(_LEGACY_RAW, dict):
-    raise RuntimeError(f"题库 {_BANK_PATH} 的 legacy_aliases 必须是对象")
-for _owner, _aliases in _LEGACY_RAW.items():
-    if not isinstance(_aliases, list) or not all(isinstance(a, str)
-                                                 for a in _aliases):
-        raise RuntimeError(
-            f"题库 {_BANK_PATH} 里「{_owner}」的 legacy_aliases 必须是字符串数组")
-    LEGACY_ALIASES[str(_owner)] = tuple(_aliases)
-
 
 def version_newer(left: str, right: str) -> int:
     """困难模式的两版比对：用扩展后的档位表（老版本顺序不变）。"""
@@ -103,15 +91,6 @@ for _entry in HARD_ITEMS:
         _normalized = normalize_name(_key)
         if _normalized:
             HARD_BY_NAME[_normalized] = _entry
-
-_ITEMS_BY_NAME = {item.name: item for item in ITEMS}
-for _owner, _aliases in LEGACY_ALIASES.items():
-    _target = _ITEMS_BY_NAME.get(_owner)
-    if _target is None:
-        raise RuntimeError(
-            f"题库 {_BANK_PATH} 的 legacy_aliases 指向不存在的条目：{_owner}")
-    for _alias in _aliases:
-        HARD_BY_NAME[normalize_name(_alias)] = _target
 
 
 def find_hard_item(text: str) -> Item | None:
@@ -147,6 +126,6 @@ def check_hard_data() -> list[str]:
 
 __all__ = [
     "EXTRA_ITEMS", "HARD_BY_NAME", "HARD_ITEMS", "LATE_VERSIONS",
-    "LEGACY_ALIASES", "VERSION_ORDER_HARD", "check_hard_data",
+    "VERSION_ORDER_HARD", "check_hard_data",
     "find_hard_item", "version_newer",
 ]

@@ -510,8 +510,60 @@ def save_wife_image(data_dir: Path, image: ImageRef, name: str | None) -> bool:
     return True
 
 
+# 老婆图抽取：沿用老 NapCat 插件那套"轮换池"的做法（data/wife/pool.json）。
+# 抽过的记进 used，一轮没抽完之前不会重复；used 覆盖完整个池子才清空重新开始。
+# 这张文件本来就在（旧插件留下的 27 条记录），所以格式保持不变：
+#     {"used": ["20260927_183655_919332.jpg", …]}
+WIFE_POOL_FILE = "pool.json"
+
+
+def _wife_names(directory: Path) -> dict[str, str]:
+    """文件名 → 角色名（records.json 反查）；读不出来就当全体无名。"""
+    try:
+        records = json.loads((directory / "records.json").read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        records = {}
+    return {
+        str(filename): str(name)
+        for name, filename in (records.items() if isinstance(records, dict) else [])
+    }
+
+
+def _load_wife_pool(directory: Path) -> dict:
+    """读 pool.json；不在/读坏了都当空池子，别让抽图挂掉。"""
+    try:
+        payload = json.loads(
+            (directory / WIFE_POOL_FILE).read_text(encoding="utf-8-sig")
+        )
+    except (OSError, ValueError):
+        return {"used": []}
+    if not isinstance(payload, dict):
+        return {"used": []}
+    used = payload.get("used")
+    if not isinstance(used, list):
+        payload["used"] = []
+    return payload
+
+
+def _save_wife_pool(directory: Path, payload: dict) -> None:
+    """原子写回 pool.json；写失败只记一行日志，不影响这次抽图。"""
+    temporary = directory / (WIFE_POOL_FILE + ".tmp")
+    try:
+        temporary.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + chr(10),
+            encoding="utf-8",
+        )
+        temporary.replace(directory / WIFE_POOL_FILE)
+    except OSError as error:
+        log(f"[老婆] 池子记录保存失败：{error}")
+
+
 def random_wife(data_dir: Path) -> tuple[Path | None, str | None]:
-    """从 data/wife 里随机抽一张，顺便查它的名字（records.json 反查）。"""
+    """从 data/wife 里抽一张没抽过的（老插件的轮换池），顺便查它的名字。
+
+    used 里只留还在池子里的图：文件夹里删掉的图不该继续占着名额。
+    一轮抽完（没有没抽过的了）就把 used 清空，从整池重新开始。
+    """
     directory = data_dir / "wife"
     if not directory.is_dir():
         return None, None
@@ -521,13 +573,19 @@ def random_wife(data_dir: Path) -> tuple[Path | None, str | None]:
     ]
     if not files:
         return None, None
-    path = random.choice(files)
-    try:
-        records = json.loads((directory / "records.json").read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError):
-        records = {}
-    names = {
-        str(filename): str(name)
-        for name, filename in (records.items() if isinstance(records, dict) else [])
-    }
-    return path, names.get(path.name)
+    names = _wife_names(directory)
+    pool = _load_wife_pool(directory)
+    present = {path.name for path in files}
+    used = [name for name in pool["used"] if name in present]
+    remaining = [path for path in files if path.name not in used]
+    if not remaining:               # 一轮抽完 → 重置，整池重新来
+        used = []
+        remaining = files
+    path = random.choice(remaining)
+    used.append(path.name)
+    pool["used"] = used
+    _save_wife_pool(directory, pool)
+    name = names.get(path.name)
+    log(f"[老婆] 抽到：{path.name}（本轮 {len(used)}/{len(files)}）"
+        + (f" · {name}" if name else ""))
+    return path, name

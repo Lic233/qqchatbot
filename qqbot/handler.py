@@ -583,23 +583,27 @@ class Handler:
             reply = str(result.get("reply") or "")
             if reply:
                 await self.sender.text(group, reply, event.msg_id)
-            return
-        allowed = [event.user_openid] if event.user_openid else []
-        try:
-            await self.sender.panel(
-                group, panel["text"],
-                build_rows(panel["rows"], highlight=True, user_ids=allowed),
-                event.msg_id,
-            )
-        except Exception as error:  # noqa: BLE001 - 按钮是附加能力，不能挡住流程
-            log(f"[{tag}] 按钮面板发送失败，退回文字：{error!r}")
-            await self.sender.text(
-                group,
-                panel["text"]
-                + "\n\n（按钮发不出去，只能先把面板当文字看；"
-                "检查一下机器人有没有按钮权限。）",
-                event.msg_id,
-            )
+        else:
+            allowed = [event.user_openid] if event.user_openid else []
+            try:
+                await self.sender.panel(
+                    group, panel["text"],
+                    build_rows(panel["rows"], highlight=True, user_ids=allowed),
+                    event.msg_id,
+                )
+            except Exception as error:  # noqa: BLE001 - 按钮是附加能力，不能挡住流程
+                log(f"[{tag}] 按钮面板发送失败，退回文字：{error!r}")
+                await self.sender.text(
+                    group,
+                    panel["text"]
+                    + "\n\n（按钮发不出去，只能先把面板当文字看；"
+                    "检查一下机器人有没有按钮权限。）",
+                    event.msg_id,
+                )
+        # 有些结果会额外附一张本地图（弗一把前三轮猜中的「这不是外挂」）
+        image = result.get("image")
+        if image:
+            await self._send_local_image(str(image), event, tag)
 
     async def _handle_pet_sword(self, command: str, event: Incoming) -> bool:
         """宠物冒险：认「宠物 冒险 / 剑库」这些文字入口，和「冒险 …」按钮 data。
@@ -938,19 +942,27 @@ class Handler:
                                event.msg_id)
         return True
 
+    async def _send_local_image(self, filename: str, event: Incoming,
+                                tag: str = "配图") -> None:
+        """发一张 ``data/images`` 下的本地图，缺图或平台拒绝都只记一行日志。
+
+        配图是附赠的，不能因为它失败就把整个操作带崩。
+        """
+        path = self.paths.images / filename
+        if not path.is_file():
+            log(f"[{tag}] 没找到图片：{path}")
+            return
+        try:
+            await self.sender.image(event.group_openid, path, event.msg_id)
+        except Exception as error:  # noqa: BLE001 - 配图是附赠的
+            log(f"[{tag}] 图片发送失败：{error!r}")
+
     async def _send_pet_gif(self, filename: str, event: Incoming) -> None:
         """给宠物操作附一张 data/images 下的动图（吃饭 eat.gif、玩耍 play.gif）。
 
         素材不在、或者平台拒了，都只记一行日志——操作本身不能因为配图失败而失败。
         """
-        path = self.paths.images / filename
-        if not path.is_file():
-            log(f"[宠物] 没找到动图：{path}")
-            return
-        try:
-            await self.sender.image(event.group_openid, path, event.msg_id)
-        except Exception as error:  # noqa: BLE001 - 配图是附赠的
-            log(f"[宠物] 动图发送失败：{error!r}")
+        await self._send_local_image(filename, event, "宠物")
 
     # ----------------------------------------------------------------------
     # 发语音
@@ -1197,6 +1209,9 @@ class Handler:
             await self.sender.text(
                 group, f"就这点？才打卡{count}次啊，杂鱼！", event.msg_id
             )
+            # 老版本打卡后面还跟一张「杂鱼」图（faces/zayu.jpg → data/images/zayu.jpg），
+            # 重写成官方版时漏了，这里补上；素材不在就只发文字。
+            await self._send_local_image("zayu.jpg", event, "打卡")
             return
 
         before = int(self.cards.user(user)["shards"])

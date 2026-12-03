@@ -134,6 +134,7 @@ async def selftest() -> int:
         (paths.images, "zhemeqiang.jpg"),
         (paths.images, "eat.gif"),
         (paths.images, "play.gif"),
+        (paths.images, "这不是外挂.gif"),
     ):
         (directory / filename).write_bytes(PNG_1PX)
 
@@ -2406,10 +2407,18 @@ async def selftest() -> int:
     handler.forge.rng = random
 
     expect(
-        "四种材料的价格与初始属性（强度/硬度/韧性）",
+        "五种材料的价格与初始属性（强度/硬度/韧性）",
         [(m.name, m.price, m.attrs) for m in MATERIALS.values()]
         == [("草钢", 140, (20, 15, 15)), ("陨铁", 280, (25, 30, 20)),
-            ("弹簧钢", 620, (35, 30, 45)), ("强化合金", 1288, (60, 55, 40))],
+            ("弹簧钢", 620, (35, 30, 45)), ("强化合金", 1288, (60, 55, 40)),
+            ("帕鲁合金", 1688, (60, 55, 40))],
+    )
+    expect(
+        "帕鲁合金除了价格，数值与强化合金完全一致（三围 / 刀型概率 / 塑性 / 系数）",
+        MATERIALS["帕鲁合金"].attrs == MATERIALS["强化合金"].attrs
+        and MATERIALS["帕鲁合金"].knives == MATERIALS["强化合金"].knives
+        and MATERIALS["帕鲁合金"].plasticity == MATERIALS["强化合金"].plasticity
+        and MATERIALS["帕鲁合金"].payout == MATERIALS["强化合金"].payout,
     )
     expect(
         "每种材料的刀型概率加起来是 1",
@@ -2508,7 +2517,7 @@ async def selftest() -> int:
     )
     expect("开局塑性是区间，而且贵料不一定高",
            [m.plasticity for m in MATERIALS.values()]
-           == [(62, 78), (52, 68), (52, 72), (45, 60)])
+           == [(62, 78), (52, 68), (52, 72), (45, 60), (45, 60)])
 
     class FixedRng:
         """random() 恒为 0（刀型/图案都抽第一个），randint 取上限、gauss 取均值。
@@ -2574,13 +2583,17 @@ async def selftest() -> int:
         bool(sender.panels) and bool(sender.events) and sender.events[0][0] == "panel",
     )
     expect(
-        "选材面板 = 四种材料（按钮上只写材料名，不带价格）",
-        nf_labels() == ["草钢", "陨铁", "弹簧钢", "强化合金"],
+        "选材面板 = 五种材料（按钮上只写材料名，不带价格）",
+        nf_labels() == ["草钢", "陨铁", "弹簧钢", "强化合金", "帕鲁合金"],
     )
     expect(
-        "选材按钮排两行两列（一行四个太窄会被截）",
-        bool(sender.panels) and len(sender.panels[-1]) == 2
-        and all(len(row["buttons"]) == 2 for row in sender.panels[-1]),
+        "选材按钮每行两个、排三行（一行五个太窄会被截）",
+        bool(sender.panels) and len(sender.panels[-1]) == 3
+        and [len(row["buttons"]) for row in sender.panels[-1]] == [2, 2, 1],
+    )
+    expect(
+        "选材面板写明只有帕鲁合金的刀能去探险",
+        ADVENTURE_MATERIAL in sender.events[0][1] and "探险" in sender.events[0][1],
     )
     session = new_forge.active("G1", "N1")
     expect("开局建好了，第一块面板的序号是 1", session is not None and session.seq == 1)
@@ -2723,7 +2736,7 @@ async def selftest() -> int:
     handler.cards._save()
     await nf("锻造", user="N2", name="穷鬼")
     expect("银币不够也能先把面板摆出来", nf_labels()[:1] == ["草钢"])
-    await nf(nf_button("强化合金"), user="N2", name="穷鬼")
+    await nf(nf_button("帕鲁合金"), user="N2", name="穷鬼")
     expect(
         "买不起的料直接拒绝",
         any("银币不够" in text for kind, text in sender.events if kind == "text"),
@@ -3205,6 +3218,27 @@ async def selftest() -> int:
                for version in ("1.20.5", "1.21", "1.21.2", "1.21.4",
                                "1.21.5", "1.21.6", "1.21.9", "1.21.11",
                                "26.1", "26.2", "26.3")))
+    expect("26.3 杨木系列整套都在（含去皮与家具）",
+           all(find_hard_item(name) is not None for name in
+               ("杨木原木", "杨木", "杨木木板", "杨树树叶", "杨树树苗",
+                "去皮杨木原木", "去皮杨木", "杨木楼梯", "杨木台阶",
+                "杨木栅栏", "杨木栅栏门", "杨木门", "杨木活板门",
+                "杨木告示牌", "悬挂式杨木告示牌", "杨木按钮",
+                "杨木压力板", "杨木船", "杨木运输船")))
+    expect("去皮杨木是独立条目，不再挂在原木的别名上",
+           find_hard_item("去皮杨木原木").name == "去皮杨木原木"
+           and find_hard_item("去皮杨木").name == "去皮杨木"
+           and "去皮杨木原木" not in find_hard_item("杨木原木").aliases
+           and "杨木运输船" in find_hard_item("杨木船").crafts_into)
+    expect("新加的下界之星和神龟药水都在",
+           (star := find_hard_item("下界之星")) is not None
+           and star.version == "1.4" and star.weight == 1
+           and "信标" in star.crafts_into
+           and "下界之星" in find_item("信标").crafted_from
+           and (turtle := find_hard_item("神龟药水")) is not None
+           and turtle.version == "1.13" and turtle.type == "药水"
+           and turtle.weight == 1.2
+           and find_hard_item("potion_of_the_turtle_master").name == "神龟药水")
     expect("困难档位接在简单档位后面",
            VERSION_ORDER_HARD[:len(VERSION_ORDER)] == VERSION_ORDER
            and len(VERSION_ORDER_HARD) > len(VERSION_ORDER))
@@ -3238,6 +3272,8 @@ async def selftest() -> int:
            and find_hard_item("棕色鸡蛋").name == "蛋")
     family_suffix = ("楼梯", "台阶", "告示牌", "栅栏", "栅栏门", "墙",
                      "活板门", "按钮", "压力板", "门", "船", "筏")
+    # 手工加的条目：命名和权重都不按族系规则来（用户在调戏题库），单独放行
+    manual_items = {"涂蜡的斑驳切制铜楼梯"}
     expect("楼梯 / 台阶 / 告示牌 / 栅栏 / 墙 / 门 / 按钮 / 船这些族系权重是 0.3",
            find_item("橡木楼梯").weight == 0.3
            and find_item("石头台阶").weight == 0.3
@@ -3251,13 +3287,26 @@ async def selftest() -> int:
            and find_item("橡木船").weight == 0.3
            and find_item("竹筏").weight == 0.3
            and all(item.weight == 0.3 for item in MC_HARD_ITEMS
-                   if item.name.endswith(family_suffix)))
-    expect("族系之外还是 1（没有误伤别的题）",
-           all(item.weight == 1 for item in MC_ITEMS
-               if not item.name.endswith(family_suffix))
-           and all(item.weight == 1 for item in MC_HARD_ITEMS
-                   if not item.name.endswith(family_suffix))
-           and find_item("钻石剑").weight == 1)
+                   if item.name.endswith(family_suffix)
+                   and item.name not in manual_items))
+    version_order = {v: i for i, v in enumerate(VERSION_ORDER_HARD)}
+    new_since = version_order["1.13"]
+
+    def expected_weight(item) -> float:
+        """权重的三条规则：手工条 3、族系 0.3、1.13 及以后 1.2、更早 1。"""
+        if item.name in manual_items:
+            return 3
+        if item.name.endswith(family_suffix):
+            return 0.3
+        return 1.2 if version_order[item.version] >= new_since else 1
+
+    expect("权重规则：族系 0.3 / 1.13 及以后 1.2 / 更早的 1",
+           all(item.weight == expected_weight(item)
+               for item in MC_HARD_ITEMS)
+           and all(item.weight == expected_weight(item) for item in MC_ITEMS)
+           and find_item("钻石剑").weight == 1
+           and find_item("深板岩").weight == 1.2
+           and find_hard_item("铜灯").weight == 1.2)
     mc_light = MC_Item("轻题", "远古", "方块", ("地形",), "无", note="x")
     mc_heavy = MC_Item("重题", "远古", "方块", ("地形",), "无", note="x",
                        weight=9)
@@ -3307,9 +3356,10 @@ async def selftest() -> int:
            and find_hard_item("斑驳的铜块").name == "铜块"
            and find_hard_item("涂蜡的斑驳铜门").name == "铜门"
            and find_hard_item("涂蜡的氧化铜箱子").name == "铜箱子")
-    expect("铜变种不单列条目",
+    expect("铜变种不单列条目（手工那条除外）",
            not any(item.name.startswith(("涂蜡", "斑驳", "锈蚀", "氧化"))
-                   for item in MC_HARD_ITEMS))
+                   for item in MC_HARD_ITEMS
+                   if item.name not in manual_items))
     expect("老物品的新写法挂在老条目上",
            find_hard_item("温带猪").name == "猪"
            and find_hard_item("涡流纹样陶片").name == "纹样陶片")
@@ -3405,7 +3455,14 @@ async def selftest() -> int:
         return sender.events
 
     def mc_text() -> str:
-        return sender.events[-1][1] if sender.events else ""
+        """最后一条文字 / 面板内容（猜中后可能额外跟一张图，别把它当文字）。"""
+        for kind, payload in reversed(sender.events):
+            if kind in ("text", "panel"):
+                return payload
+        return ""
+
+    def mc_images() -> list[str]:
+        return [payload for kind, payload in sender.events if kind == "image"]
 
     async def mc_start(user="MC1", name="曼波", group="G-MC", mode="简单"):
         """发「弗一把」→ 点难度按钮，两步走完才算开局。"""
@@ -3528,7 +3585,9 @@ async def selftest() -> int:
     await mc_start(user="MC20", name="榜一大哥")
     expect("开局界面直接带本群榜单", "本群榜" in mc_text())
     await mc("钻石剑", user="MC20", name="榜一大哥")
-    expect("一轮秒杀会吐槽外挂", "这不是外挂？" in mc_text())
+    expect("一轮秒杀不再发「这不是外挂」文字", "这不是外挂" not in mc_text())
+    expect("前三轮猜中会附「这不是外挂」表情包",
+           "这不是外挂.gif" in mc_images())
     expect("猜中次数记进榜单", "第 1 次猜中" in mc_text())
     board = handler.mc_guess.leaderboard("G-MC")
     expect("榜首就是刚猜中的人", board and board[0]["name"] == "榜一大哥")
@@ -3540,6 +3599,41 @@ async def selftest() -> int:
     await mc_start(user="MC20", name="榜一大哥")
     await mc("苹果", user="MC20", name="榜一大哥")
     expect("同一个人再中一次会累加", "第 2 次猜中" in mc_text())
+
+    # ---- 表情包只在第 1~3 轮附，第 4 轮起正常结算 ----
+    handler.mc_guess.clear()
+    handler.mc_guess._pick = lambda *args, **kwargs: find_item("钻石剑")
+    await mc_start(user="MC40", name="阿曼", group="G-MC-GIF")
+    for wrong in ("苹果", "面包", "桶"):
+        await mc(f"猜 {wrong}", user="MC40", name="阿曼", group="G-MC-GIF")
+    await mc("猜 钻石剑", user="MC40", name="阿曼", group="G-MC-GIF")
+    expect("第 4 轮猜中不再附表情包",
+           mc_images() == [] and "猜中" in mc_text())
+
+    handler.mc_guess._pick = lambda *args, **kwargs: find_item("钻石剑")
+    await mc_start(user="MC41", name="阿曼", group="G-MC-GIF")
+    for wrong in ("苹果", "面包"):
+        await mc(f"猜 {wrong}", user="MC41", name="阿曼", group="G-MC-GIF")
+    await mc("猜 钻石剑", user="MC41", name="阿曼", group="G-MC-GIF")
+    expect("第 3 轮猜中会附「这不是外挂」表情包",
+           mc_images() == ["这不是外挂.gif"]
+           and "这不是外挂" not in mc_text())
+
+    # ---- 手工那条「涂蜡的斑驳切制铜楼梯」：和其他题一样，只是自己一条 ----
+    manual = find_hard_item("涂蜡的斑驳切制铜楼梯")
+    expect("手工那条是独立答案，不抢「切制铜楼梯」的别名",
+           manual is not None
+           and "涂蜡的斑驳切制铜楼梯" not in find_hard_item("切制铜楼梯").aliases
+           and find_hard_item("涂蜡的切制铜楼梯").name == "切制铜楼梯")
+
+    handler.mc_guess.clear()
+    handler.mc_guess._pick = lambda *args, **kwargs: manual
+    await mc_start(user="MC50", name="阿曼", group="G-MC-MANUAL", mode="困难")
+    await mc(f"猜 {manual.name}", user="MC50", name="阿曼", group="G-MC-MANUAL")
+    expect("猜中它和普通题一样的结算文案",
+           mc_text().startswith("🎉 猜中啦！")
+           and "彩蛋" not in mc_text()
+           and manual.note in mc_text())
 
     fresh = MCGuess(handler.pets, paths.data)
     expect("榜单落盘、重启还在",
@@ -4187,7 +4281,7 @@ async def selftest() -> int:
         wear = 0.02
 
         class material:  # noqa: N801 - 冒充 Material 实例
-            name = "强化合金"
+            name = "帕鲁合金"
 
     async def af(content, user="A1", name="冒险测试", msg_id="af"):
         sender.events.clear()
@@ -4310,6 +4404,44 @@ async def selftest() -> int:
     expect("锻造收工的剑自动进剑库",
            blade is not None and len(handler.swords.swords_of("A1")) == 1)
     expect("剑库落盘", (temporary / SWORD_FILE).is_file())
+    expect("帕鲁合金的刀判定为能去探险", adventure_ready(blade))
+
+    # 非帕鲁合金的刀：压根不入库（银币照发），剑库里看不到
+    class GrassForged(Forged):
+        class material:  # noqa: N801 - 冒充 Material 实例
+            name = "草钢"
+
+    grass = handler.swords.record_forge(GrassForged(), 180, 300)
+    expect("草钢的刀不入剑库（剑库只收帕鲁合金）",
+           grass is None and len(handler.swords.swords_of("A1")) == 1)
+    expect("草钢的刀判定为不能进剑库",
+           not adventure_ready({"material": "草钢"})
+           and not adventure_ready({"material": ""}))
+
+    # 老存档里残留的别的材料的刀：不显示、不能装备，equipped_sword 当它不存在
+    legacy = {
+        "id": "legacy1", "knife": "爪子刀", "pattern": "渐变之色",
+        "material": "强化合金", "attrs": [90, 80, 70], "score": 300, "value": 9999,
+        "wear": 0.02, "grade": "崭新出厂", "sharp": 100, "sharp_max": 100,
+        "forged_at": 0,
+    }
+    record = handler.swords.user("A1")
+    record["swords"]["legacy1"] = dict(legacy)
+    record["equipped"] = "legacy1"
+    handler.swords._save()
+    await af("宠物 剑库")
+    expect("老存档里别的材料的刀不在剑库里显示",
+           "强化合金" not in af_text() and "爪子刀" not in af_text())
+    expect("剑库面板写明只收帕鲁合金的刀",
+           "剑库只收" in af_text() and ADVENTURE_MATERIAL in af_text())
+    expect("剑库只剩帕鲁合金那一把（老刀被过滤掉）",
+           len(handler.swords.swords_of("A1")) == 1
+           and handler.swords.swords_of("A1")[0]["id"] == blade["id"])
+    expect("装备着老刀时自动换成能用的那把",
+           handler.swords.equipped_sword("A1")["id"] == blade["id"])
+    handler.swords.user("A1")["swords"].pop("legacy1", None)
+    handler.swords.user("A1")["equipped"] = blade["id"]
+    handler.swords._save()
 
     await af("宠物 冒险")
     expect("首页有「出发 / 剑库 / 养成」三个按钮",
@@ -4913,8 +5045,10 @@ async def selftest() -> int:
            bool(sender.panels) and "大肥鱼" in af_text())
     await af("宠物医院")
     expect("「宠物医院」这种闲聊不会被抢走", sender.events == [])
-    expect("锻造那一局收工的剑也自动进了剑库（接线通了）",
-           len(handler.swords.swords_of("N1")) >= 1)
+    expect("锻造的收工回调接在剑库上（接线通了）",
+           handler.forge_new.on_forged == handler.swords.record_forge)
+    expect("前面那一炉草钢没有进剑库（剑库只收帕鲁合金）",
+           handler.swords.swords_of("N1") == [])
 
     handler.swords.clear()
 

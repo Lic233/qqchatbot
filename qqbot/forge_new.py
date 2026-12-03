@@ -3,9 +3,12 @@
 规则照 ``config/新锻造系统.txt``（旧版的 ``forge.py`` 原样保留，入口在 handler 里
 用一个开关关掉了，见 ``handler.LEGACY_FORGE_ENABLED``）：
 
-* **选材**：发「锻造」开局面板，四种材料各标一个价（草钢 140 / 陨铁 280 /
-  弹簧钢 620 / 强化合金 1288 银币）。买材料时扣银币、随机出一种刀型，属性、塑性和
-  刀型都跟着材料走。银币不够直接拒绝，**没有免费开局这回事**。
+* **选材**：发「锻造」开局面板，五种材料各标一个价（草钢 140 / 陨铁 280 /
+  弹簧钢 620 / 强化合金 1288 / 帕鲁合金 1688 银币）。买材料时扣银币、随机出一种刀型，
+  属性、塑性和刀型都跟着材料走。银币不够直接拒绝，**没有免费开局这回事**。
+  帕鲁合金的三围、塑性、刀型概率、材料系数与强化合金**完全一致**，只贵在「只有它
+  打出来的刀能交给大肥鱼去探险」（判定在 ``pet_sword.adventure_ready``，用的是下面的
+  ``ADVENTURE_MATERIAL``）。
 * **锻造**：``用力砸`` 没有次数上限；第 n 锤三项属性各自在 ±min(9+n, 15) 内随机，
   这个范围还会被**塑性**整体平移（期望 -10 ~ +10，每锤塑性 -3）；属性没有上限，
   但**任一项掉到 0 这一炉就报废**（材料钱不退、没有收益）。``回火`` 砸够 5 锤可用，
@@ -212,6 +215,12 @@ QUENCH_PROBABILITIES = {
 }
 QUENCH_ACTION = {ACTION_WATER: "水淬", ACTION_OIL: "油淬"}
 
+# 强化合金 / 帕鲁合金共用同一套数值 —— 抽成常量，免得哪天只改了一边（需求就是
+# 「帕鲁合金的数值与强化合金完全一致」，两把料唯一的差别只有价格）。
+ALLOY_ATTRS = (60, 55, 40)
+ALLOY_KNIVES = (0.01, 0.02, 0.04, 0.06, 0.11, 0.20, 0.30, 0.26)
+ALLOY_PLASTICITY = (45, 60)
+
 # 每张概率表的长度必须和 KNIVES 对齐，改刀型时记得一起改（错了 roll_knife 会下标越界）
 MATERIALS: dict[str, Material] = {
     material.name: material
@@ -226,17 +235,23 @@ MATERIALS: dict[str, Material] = {
         Material("弹簧钢", 620, 35, 30, 45,
                  (0.05, 0.09, 0.13, 0.17, 0.18, 0.19, 0.12, 0.07),
                  payout=1.00, plasticity=(52, 72)),
-        Material("强化合金", 1288, 60, 55, 40,
-                 (0.01, 0.02, 0.04, 0.06, 0.11, 0.20, 0.30, 0.26),
-                 payout=1.00, plasticity=(45, 60)),
+        Material("强化合金", 1288, *ALLOY_ATTRS, knives=ALLOY_KNIVES,
+                 payout=1.00, plasticity=ALLOY_PLASTICITY),
+        Material("帕鲁合金", 1688, *ALLOY_ATTRS, knives=ALLOY_KNIVES,
+                 payout=1.00, plasticity=ALLOY_PLASTICITY),
     )
 }
+
+# 只有这块料打出来的刀能交给宠物去探险（宠物冒险那边也 import 这个名字做判定，
+# 改材料名只要改这一处）。
+ADVENTURE_MATERIAL = "帕鲁合金"
 
 for _material in MATERIALS.values():
     assert len(_material.knives) == len(KNIVES), (
         f"{_material.name} 的刀型概率表有 {len(_material.knives)} 项，"
         f"但刀型有 {len(KNIVES)} 种"
     )
+assert ADVENTURE_MATERIAL in MATERIALS, f"探险材料「{ADVENTURE_MATERIAL}」不在材料表里"
 
 NO_SESSION_REPLY = "现在没有正在进行的锻造。发「锻造」开一局吧。"
 STALE_REPLY = "这条面板已经用过了，看最新那条吧。"
@@ -481,7 +496,7 @@ def _shards_text(amount: int) -> str:
 
 
 def pick_panel(session: Session, shards: int) -> dict:
-    """选材面板：四种材料 + 价格 + 初始属性。"""
+    """选材面板：五种材料 + 价格 + 初始属性。"""
     lines = [
         "## 锻造 · 选材",
         f"挑一块料，买定离手，**刀型随机**。你手里有 {_shards_text(shards)} 银币。",
@@ -493,8 +508,12 @@ def pick_panel(session: Session, shards: int) -> dict:
             f"韧性 {material.toughness} · 塑性 {material.plasticity[0]}~{material.plasticity[1]}"
         )
     lines.append("越贵的料越容易出好刀，初始属性也越高。")
+    lines.append(
+        f"**只有「{ADVENTURE_MATERIAL}」打出来的刀能进剑库、能交给大肥鱼去探险**，"
+        "其余材料做的刀只结银币，不留装备。"
+    )
     # 按钮只写材料名（价格在正文里列着，按钮塞数字会太长、被客户端截成「强化…」）。
-    # 四块料排**两行两列**：一行四个的话每个按钮太窄，长了就被截。
+    # 一块料一个按钮，每行排两个（一行五个太窄，长了就被截）。
     buttons = [(material.name, panel_data(session, ACTION_MATERIAL, material.name))
                for material in MATERIALS.values()]
     rows = [buttons[index:index + 2] for index in range(0, len(buttons), 2)]
@@ -868,7 +887,8 @@ class NewForge:
             value, session.user, session.name,
             knife=session.knife, pattern=session.pattern, score=score,
         )
-        # 这把剑另外登记一份到剑库（宠物冒险用）；银币照旧全额进余额
+        # 这把剑另外登记一份到剑库（宠物冒险用）；银币照旧全额进余额。
+        # 剑库只收帕鲁合金的刀，别的材料的 on_forged 会直接返回 None。
         kept = None
         if self.on_forged is not None:
             try:
@@ -880,6 +900,9 @@ class NewForge:
         if kept:
             text += ("\n这把剑已经放进剑库了 —— 发「宠物 冒险」就能交给宠物使唤"
                      "（银币照旧全额到账，剑是额外留下的）。")
+        elif session.material is not None and session.material.name != ADVENTURE_MATERIAL:
+            text += (f"\n剑库只收「{ADVENTURE_MATERIAL}」打的刀，"
+                     f"这把{session.material.name}做的没留下，只结了银币。")
         log(
             f"[锻造] {session.name} {session.material.name}/{session.knife}"
             f"/{session.pattern}/{quench} 砸{session.hammers}次 分数{score} "
