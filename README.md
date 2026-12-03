@@ -170,6 +170,8 @@ python official_bot.py
 | 群友画像 | 后台按节奏总结「他说话什么风格」，落盘不丢（见下） |
 | 长回复 | 超过 800 字按段落切条发 |
 | 联网搜索 | 模型自己决定搜不搜，开搜前先发一句提示，答案另发一条 |
+| 深度思考 | 默认开、强度 `high`、额度 8000：先写思维链再作答，难题更稳但更慢 |
+| 歌词接龙 | 同样开思考（强度 `high`、额度 2000），只是仍只回一句 |
 
 实测：
 
@@ -487,7 +489,8 @@ Buckshot Roulette 群聊版：12 号霰弹枪，实弹和空包混着轮流朝�
 #### 歌词接龙与自动复读
 
 **歌词接龙**：以 `~` / `～` 结尾的消息被当成一句歌词，机器人只回下一句（同样带 `~`），不套人设、不加解释。
-先查网易云歌词库（`lyrics_line.lookup_next_line`，命中就是确定答案），库里没有才问 DeepSeek（低温度 0.2、只准回一行）。
+先查网易云歌词库（`lyrics_line.lookup_next_line`：整句 → 包含 → 容错一两个字的模糊匹配，命中就是确定答案），
+库里没有才问 DeepSeek（思考强度 `high`、只准回一行）。
 两条都失败回「哼，这句歌词我没听过，接不上~」。判定排在所有命令最前面（`抽卡~` 会被当歌词），机器人自己的消息不算。
 
 **自动复读 +1**：同一群里，同一条没被任何规则处理的消息连发两次，机器人跟着复读一遍原话。
@@ -675,15 +678,18 @@ data/
 | `QQCHATBOT_KEEP_AWAKE` | `0` 关掉防睡眠，默认开 |
 | `DEEPSEEK_API_KEY` | 优先于 `config/deepseek_api.txt` |
 | `DEEPSEEK_API_URL` / `DEEPSEEK_MODEL` | 换端点 / 模型，默认 `api.deepseek.com` + `deepseek-flash` |
-| `QQCHATBOT_MAX_TOKENS` / `QQCHATBOT_AI_TIMEOUT` | 回复上限（1500）/ 超时（60s） |
+| `QQCHATBOT_MAX_TOKENS` / `QQCHATBOT_AI_TIMEOUT` | 回复上限（8000，含思维链）/ 超时（120s） |
 | `QQCHATBOT_MEMORY_RECENT` / `QQCHATBOT_MEMORY_CHARS` | 每群记忆条数（20）/ 注入提示词字数（1200） |
 | `QQCHATBOT_MEMORY_BANK` | `0/false/no/off` 关掉记忆库，默认开 |
 | `QQCHATBOT_MEMORY_BANK_MAX` / `_NOTE` / `_CONTEXT` | 每群条数（200）/ 单条字数（200）/ 注入字数（1500） |
 | `QQCHATBOT_MEMORY_SUMMARIZE_EVERY` / `_COOLDOWN` / `QQCHATBOT_MEMORY_SAMPLES` | 画像总结门槛（25）/ 冷却（600s）/ 样本池（40） |
 | `QQCHATBOT_REPLY_CHUNK` | 长回复分条阈值，默认 800 字 |
 | `QQCHATBOT_REPEAT` | 关掉自动复读，默认开 |
-| `QQCHATBOT_AI_THINKING` | `enabled` / `disabled`，默认 disabled（更快） |
+| `QQCHATBOT_AI_THINKING` | `enabled` / `disabled`，默认 `enabled`（深度思考；嫌慢就设 `disabled`） |
+| `QQCHATBOT_AI_EFFORT` | 思考强度 `low` / `high` / `max`，默认 `high`（`max` 想得更深、更慢） |
 | `QQCHATBOT_LYRIC` / `_LYRIC_LIBRARY` | 关掉歌词接龙 / 只留模型兜底，默认都开 |
+| `QQCHATBOT_LYRIC_MAX_TOKENS` | 歌词兜底的输出上限，默认 2000（含思维链） |
+| `QQCHATBOT_LYRIC_FUZZY_EDITS` | 歌词模糊匹配容错字数，默认 2（`0` 关掉，只认整句 / 包含） |
 | `QQCHATBOT_LYRIC_SUFFIX` / `_FALLBACK` | 歌词标记 / 兜底文案 |
 | `QQCHATBOT_VISION` | 关掉识图，默认开 |
 | `QQCHATBOT_VISION_MAX_IMAGES` / `_MAX_MB` | 最多几张（2）/ 单张上限 MB（8） |

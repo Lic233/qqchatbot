@@ -2,9 +2,10 @@
 
 移植自原插件的 `lyrics.py` + `ai.py` 里那几段歌词逻辑，做了两处简化：
 
-* 只用**网易云歌词库**做确定性查询（搜歌 → 拉完整 LRC → 本地找紧接的那句），
-  没有再走「DeepSeek 搜索 + 模型」那套补救链路（要额外的搜索 key）；
-* 模型兜底只跑**一轮**（低温度、只准回一行），失败就回兜底文案。
+* 只用**网易云歌词库**做确定性查询（搜歌 → 拉完整 LRC → 本地找紧接的那句，
+  顺序是整句 → 包含 → 容错一两个字的模糊匹配），没有再走「DeepSeek 搜索 + 模型」
+  那套补救链路（要额外的搜索 key）；
+* 模型兜底只跑**一轮**（只准回一行，允许先想再答），失败就回兜底文案。
 
 歌词库为什么可靠：它认的是**歌词本身**，返回完整 LRC，下一句是字符串匹配问题，
 代码给出的答案不会编；模型只在歌词库里没有这首歌时才上场。
@@ -39,7 +40,9 @@ LYRIC_LIBRARY_LIMIT = int(os.getenv("QQCHATBOT_LYRIC_LIBRARY_LIMIT", "").strip()
 LYRIC_LIBRARY_TIMEOUT = float(
     os.getenv("QQCHATBOT_LYRIC_LIBRARY_TIMEOUT", "").strip() or 8
 )
-LYRIC_MAX_TOKENS = int(os.getenv("QQCHATBOT_LYRIC_MAX_TOKENS", "").strip() or 200)
+LYRIC_MAX_TOKENS = int(os.getenv("QQCHATBOT_LYRIC_MAX_TOKENS", "").strip() or 2000)
+# 模糊匹配容忍几个字不一样；0 关掉，只认整句 / 包含命中。
+LYRIC_FUZZY_EDITS = int(os.getenv("QQCHATBOT_LYRIC_FUZZY_EDITS", "").strip() or 2)
 
 # 模型认不出时应当回的记号；它要是不按约定、直接说人话，下面那组整句匹配兜住
 LYRIC_UNKNOWN_SENTINEL = "【不知道】"
@@ -144,6 +147,57 @@ def next_line_in(lyrics: list[str], needle: str) -> str:
     return lyrics[index + 1]
 
 
+def _bounded_distance(left: str, right: str, limit: int) -> int:
+    """带上限的编辑距离：一旦某一行最小值超过 ``limit`` 就提前放弃。
+
+    返回 ``limit + 1`` 表示「差得比上限还多」，调用方不必区分具体多远。
+    """
+    if left == right:
+        return 0
+    if abs(len(left) - len(right)) > limit:
+        return limit + 1
+    previous = list(range(len(right) + 1))
+    for i, char_left in enumerate(left, 1):
+        current = [i]
+        for j, char_right in enumerate(right, 1):
+            current.append(min(
+                previous[j] + 1,
+                current[j - 1] + 1,
+                previous[j - 1] + (char_left != char_right),
+            ))
+        if min(current) > limit:
+            return limit + 1
+        previous = current
+    return previous[-1]
+
+
+def fuzzy_next_line_in(lyrics: list[str], needle: str,
+                       max_edits: int = LYRIC_FUZZY_EDITS) -> str:
+    """容忍「唱错一两个字」的下一句。
+
+    整句、包含都命中不了时才用：逐行算编辑距离，取最像的那一行。
+    短句（不到 4 个字）不参与 —— 「我爱你」和「我恨你」只差一个字，
+    放进来就会瞎接。容错字数据句长收敛：4~7 字只容 1 个，8 字以上才容满。
+    """
+    target = normalize(needle)
+    if not target or max_edits <= 0 or len(target) < 4:
+        return ""
+    allowed = min(max_edits, max(1, len(target) // 4))
+    best_index = -1
+    best_distance = allowed + 1
+    for index, line in enumerate(lyrics):
+        candidate = normalize(line)
+        if not candidate or abs(len(candidate) - len(target)) > allowed:
+            continue
+        distance = _bounded_distance(target, candidate, allowed)
+        if distance < best_distance:
+            best_distance = distance
+            best_index = index
+    if best_index < 0 or best_index + 1 >= len(lyrics):
+        return ""
+    return lyrics[best_index + 1]
+
+
 def clean_lyric_reply(content: str) -> str:
     """把模型回复收拾成「只有一句歌词」；收拾不出东西时返回空串。
 
@@ -224,7 +278,9 @@ def lookup_next_line(line: str) -> tuple[str, str]:
         songs = _parse_songs(payload)
         if not songs:
             return "", f"歌词库没搜到这首歌：{line!r}"
-        # 逐首试：第一首常常就是对的，同名翻唱排在前面时会漏
+        # 先把歌词整首取回来：精确命中优先；全都对不上，再统一过一遍模糊匹配。
+        # 这样不会出现「A 歌模糊像得早、B 歌精确更像却被跳过」。
+        fetched: list[tuple[dict, list[str]]] = []
         for song in songs:
             try:
                 lyrics_payload = _get_json(
@@ -232,10 +288,18 @@ def lookup_next_line(line: str) -> tuple[str, str]:
                 )
             except Exception:  # noqa: BLE001 - 换下一首继续
                 continue
-            lyrics = clean_lrc(str((lyrics_payload.get("lrc") or {}).get("lyric") or ""))
+            lyrics = clean_lrc(
+                str((lyrics_payload.get("lrc") or {}).get("lyric") or "")
+            )
+            fetched.append((song, lyrics))
             answer = next_line_in(lyrics, line)
             if answer:
                 return answer, f"{song['artists']}《{song['name']}》"
+        # 差一两个字（唱错 / 记错）也算：逐行算编辑距离取最像的一句
+        for song, lyrics in fetched:
+            answer = fuzzy_next_line_in(lyrics, line)
+            if answer:
+                return answer, f"{song['artists']}《{song['name']}》（模糊）"
         return "", f"歌词库里这几首都没有这一句：{line!r}"
     except Exception as error:  # noqa: BLE001 - 歌词库只是兜底，失败不能影响接龙
         return "", f"歌词库查询失败：{type(error).__name__}: {error}"

@@ -269,6 +269,22 @@ def looks_like_search_promise(reply: str) -> bool:
 SEARCH_NUDGE = "（别只说要查：直接调用 web_search 工具查，拿到结果再一起回答。）"
 
 
+def _assistant_history_message(message: dict, tool_calls: list | None = None) -> dict:
+    """把模型的 assistant 回复拼回历史，保留思维链。
+
+    思考模式下只要请求带了 tools，DeepSeek 就要求后续每一轮把之前各轮 assistant
+    消息的 ``reasoning_content`` 原样带回，漏一个字段直接 400。没开思考时这条
+    字段本来就不存在，照旧只传 content。
+    """
+    history: dict = {"role": "assistant", "content": message.get("content")}
+    reasoning = message.get("reasoning_content")
+    if reasoning:
+        history["reasoning_content"] = reasoning
+    if tool_calls:
+        history["tool_calls"] = tool_calls
+    return history
+
+
 class DeepSeek:
     """DeepSeek 对话，标准库实现（不引 httpx）。
 
@@ -305,9 +321,17 @@ class DeepSeek:
                      temperature: float = 0.8,
                      max_tokens: int | None = None,
                      search=None, remember=None,
-                     on_search=None) -> str:
+                     on_search=None,
+                     thinking: bool | None = None,
+                     reasoning_effort: str | None = None) -> str:
         """``on_search`` 在真的要联网前调一次（参数是查询词），用它在群里
-        先发一句「我去搜搜」，第二条才是答案。"""
+        先发一句「我去搜搜」，第二条才是答案。
+
+        ``thinking`` 不给就按 ``DEEPSEEK_THINKING``（默认开）；确实要快的短请求
+        可以显式传 ``False``。
+        ``reasoning_effort`` 不给就按 ``DEEPSEEK_REASONING_EFFORT``（默认 high），
+        只在开思考时下发 —— 关思考时它没有意义。
+        """
         if not self.key:
             raise RuntimeError("未配置 DeepSeek API key（config/deepseek_api.txt）")
         # 图片只能放在 user 消息里，和文字一起按多模态内容块发。
@@ -318,12 +342,19 @@ class DeepSeek:
             {"role": "system", "content": system},
             {"role": "user", "content": content},
         ]
+        think = (DEEPSEEK_THINKING == "enabled") if thinking is None else bool(thinking)
+        effort = (reasoning_effort or DEEPSEEK_REASONING_EFFORT).lower()
+        if effort not in {"low", "high", "max"}:
+            effort = DEEPSEEK_REASONING_EFFORT
         payload: dict = {
             "model": self.model,
             "temperature": temperature,
             "max_tokens": max_tokens or DEEPSEEK_MAX_TOKENS,
-            "thinking": {"type": DEEPSEEK_THINKING},
+            "thinking": {"type": "enabled" if think else "disabled"},
         }
+        if think:
+            # 强度越高想得越久；思维链的 token 也占 max_tokens，所以额度一起放大。
+            payload["reasoning_effort"] = effort
         # 搜索要联网、慢，单独限轮；写记忆库只是本地落盘，给它多留两轮余量。
         # 最后一轮一个工具都不给，逼它必须把话说完整。
         budget = (SEARCH_MAX_ROUNDS if search is not None else 0) + 2
@@ -353,7 +384,7 @@ class DeepSeek:
                 if (can_search and not nudged and round_index + 2 < budget
                         and looks_like_search_promise(reply)):
                     nudged = True
-                    messages.append({"role": "assistant", "content": reply})
+                    messages.append(_assistant_history_message(message))
                     messages.append({"role": "user", "content": SEARCH_NUDGE})
                     log(f"[搜索] 模型只说不搜（{reply[:20]!r}），催它真去查")
                     continue
@@ -364,11 +395,7 @@ class DeepSeek:
                 if not reply:
                     raise RuntimeError("DeepSeek 返回了空回复")
                 return reply
-            messages.append({
-                "role": "assistant",
-                "content": message.get("content"),
-                "tool_calls": tool_calls,
-            })
+            messages.append(_assistant_history_message(message, tool_calls))
             searched = False
             for tool_call in tool_calls:
                 name = str((tool_call.get("function") or {}).get("name") or "")

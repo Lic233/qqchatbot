@@ -125,6 +125,8 @@ async def main_async(args: argparse.Namespace) -> int:
         lyric_chat = lambda system, text, images=None: deepseek.answer(  # noqa: E731
             system, text, images=images,
             temperature=0.2, max_tokens=lyrics_line.LYRIC_MAX_TOKENS,
+            # 歌词只回一行，但让它先想一下再答，认歌更准；额度 2000 给思维链留位置。
+            thinking=True, reasoning_effort="high",
         )
         if SEARCH_ENABLED:
             # 搜索和对话共用同一把 key；模型自己决定搜不搜，按成功请求计费。

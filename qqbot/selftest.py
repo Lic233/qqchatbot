@@ -1825,6 +1825,15 @@ async def selftest() -> int:
     sample_lrc = "[00:01.00]作词 : 某人" + chr(10) + "[00:02.00]第一句" + chr(10) + "[00:03.00]第二句"
     expect("LRC 去掉署名", lyrics_line.clean_lrc(sample_lrc) == ["第一句", "第二句"])
     expect("本地找下一句", lyrics_line.next_line_in(["甲", "乙", "丙"], "乙") == "丙")
+    fuzzy_lrc = ["明天你是否会想起", "昨天你写的日记", "明天你是否还惦记"]
+    expect("错一个字也能接",
+           lyrics_line.fuzzy_next_line_in(fuzzy_lrc, "明天你是否会相起") == "昨天你写的日记")
+    expect("错两个字也能接",
+           lyrics_line.fuzzy_next_line_in(fuzzy_lrc, "明天你是勿会相起") == "昨天你写的日记")
+    expect("差太远不瞎接",
+           lyrics_line.fuzzy_next_line_in(fuzzy_lrc, "今天天气真不错啊") == "")
+    expect("短句不做模糊",
+           lyrics_line.fuzzy_next_line_in(["我爱你", "再见"], "我恨你") == "")
     expect("清洗模型回复", lyrics_line.clean_lyric_reply("下一句是：『丙』~") == "丙")
     expect("拒绝不知道", lyrics_line.clean_lyric_reply("【不知道】") == "")
 

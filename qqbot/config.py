@@ -67,11 +67,22 @@ DEEPSEEK_API_URL = (
     or "https://api.deepseek.com/chat/completions"
 )
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "").strip() or "deepseek-flash"
-DEEPSEEK_MAX_TOKENS = int(os.getenv("QQCHATBOT_MAX_TOKENS", "").strip() or 1500)
-DEEPSEEK_TIMEOUT = float(os.getenv("QQCHATBOT_AI_TIMEOUT", "").strip() or 60)
-DEEPSEEK_THINKING = os.getenv("QQCHATBOT_AI_THINKING", "").strip().lower() or "disabled"
+# 思考额度：思维链的 token 和正文一起算在 max_tokens 里。8000 够一条群回复
+# 想清楚再说话；这是上限不是目标长度，模型不会因为额度大就写长。
+DEEPSEEK_MAX_TOKENS = int(os.getenv("QQCHATBOT_MAX_TOKENS", "").strip() or 8000)
+# 思考模式下要先想再答，60 秒对难题偏紧，默认放宽到 120 秒。
+DEEPSEEK_TIMEOUT = float(os.getenv("QQCHATBOT_AI_TIMEOUT", "").strip() or 120)
+# 深度思考：默认开。开启后模型先写思维链再作答（更慢、更贵，但难题明显更稳）；
+# 要图快就把 QQCHATBOT_AI_THINKING 设成 disabled。
+DEEPSEEK_THINKING = os.getenv("QQCHATBOT_AI_THINKING", "").strip().lower() or "enabled"
 if DEEPSEEK_THINKING not in {"enabled", "disabled"}:
-    DEEPSEEK_THINKING = "disabled"
+    DEEPSEEK_THINKING = "enabled"
+# 思考强度：low / high / max，默认 high（官方默认档）。想让它想得更深就设 max。
+DEEPSEEK_REASONING_EFFORT = (
+    os.getenv("QQCHATBOT_AI_EFFORT", "").strip().lower() or "high"
+)
+if DEEPSEEK_REASONING_EFFORT not in {"low", "high", "max"}:
+    DEEPSEEK_REASONING_EFFORT = "high"
 
 # 联网搜索：用 DeepSeek Search，和对话共用 data/deepseek_api.txt 那把 key。
 # 按"成功请求次数"计费（不吃 token），所以只在模型自己决定要搜时才发请求。
