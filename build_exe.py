@@ -21,6 +21,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from app import __version__ as APP_VERSION  # noqa: E402 - 先定好 ROOT 才能导入
+
+VERSION_TUPLE = tuple(int(part) for part in (APP_VERSION.split(".") + ["0"] * 3)[:4])
+
 BUILD = ROOT / "build" / "exe"
 DIST_ROOT = ROOT / "dist"
 # PyInstaller 的 --add-data 分隔符：Windows 用分号，其它平台用冒号
@@ -57,10 +64,10 @@ CONFIG_TEMPLATES = [
     "mc_guess_hard.json",
 ]
 
-VERSION_TEXT = """VSVersionInfo(
+VERSION_TEXT = f"""VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(1, 0, 0, 0),
-    prodvers=(1, 0, 0, 0),
+    filevers={VERSION_TUPLE},
+    prodvers={VERSION_TUPLE},
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -72,11 +79,11 @@ VERSION_TEXT = """VSVersionInfo(
     StringFileInfo([
       StringTable('080404B0', [
         StringStruct('FileDescription', 'QQBot 控制台'),
-        StringStruct('FileVersion', '1.0.0'),
+        StringStruct('FileVersion', '{APP_VERSION}'),
         StringStruct('InternalName', 'QQBot'),
         StringStruct('OriginalFilename', 'QQBot.exe'),
         StringStruct('ProductName', 'QQBot 控制台'),
-        StringStruct('ProductVersion', '1.0.0')
+        StringStruct('ProductVersion', '{APP_VERSION}')
       ])
     ]),
     VarFileInfo([VarStruct('Translation', [2052, 1200])])

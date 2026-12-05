@@ -26,6 +26,59 @@ def _fatal(message: str) -> None:
         print(message, file=sys.stderr)
 
 
+def _notice(message: str) -> None:
+    """不是错误的提示：只在唤不到已有窗口时用，别吓人。"""
+    try:
+        ctypes.windll.user32.MessageBoxW(None, message, "QQBot 控制台", 0x40)
+    except Exception:  # noqa: BLE001
+        print(message, file=sys.stderr)
+
+
+def _focus_existing() -> bool:
+    """把已在运行的窗口叫到前面，返回是否真的叫起来了。
+
+    直接 SetForegroundWindow 十有八九会被 Windows 的前台锁拦下（后台进程不许抢焦点），
+    所以先 AttachThreadInput 挂到当前前台线程上再抢，抢完立刻解挂。
+    实在抢不到就返回 False，让调用方给用户一句明确的提示。
+    """
+    try:
+        from .ui.app import WINDOW_TITLE
+    except Exception:  # noqa: BLE001 - 连窗口标题都拿不到，肯定叫不醒
+        return False
+
+    user32 = ctypes.windll.user32
+    kernel32 = ctypes.windll.kernel32
+    user32.FindWindowW.restype = ctypes.c_void_p
+    user32.GetForegroundWindow.restype = ctypes.c_void_p
+
+    for attempt in range(3):
+        hwnd = user32.FindWindowW(None, WINDOW_TITLE)
+        if not hwnd:
+            # 窗口还没建出来（刚启动那一瞬间）或已经销毁，稍等再试
+            time.sleep(0.2)
+            continue
+
+        user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+        foreground = user32.GetForegroundWindow()
+        if foreground != hwnd:
+            this_thread = kernel32.GetCurrentThreadId()
+            front_thread = (
+                user32.GetWindowThreadProcessId(foreground, None) if foreground else 0
+            )
+            attached = bool(front_thread) and bool(
+                user32.AttachThreadInput(this_thread, front_thread, True)
+            )
+            user32.BringWindowToTop(hwnd)
+            user32.SetForegroundWindow(hwnd)
+            if attached:
+                user32.AttachThreadInput(this_thread, front_thread, False)
+        if user32.GetForegroundWindow() == hwnd:
+            return True
+        user32.SwitchToThisWindow(hwnd, True)
+        time.sleep(0.15 * (attempt + 1))
+    return False
+
+
 def _acquire_mutex() -> object | None:
     """Windows 具名互斥量：第二个实例直接退出，把已有窗口叫到前面。
 
@@ -42,12 +95,14 @@ def _acquire_mutex() -> object | None:
     kernel32 = ctypes.windll.kernel32
     handle = kernel32.CreateMutexW(None, False, "Local\\QQBotConsole-1")
     if kernel32.GetLastError() == 183:  # ERROR_ALREADY_EXISTS
-        from .ui.app import WINDOW_TITLE
-
-        hwnd = ctypes.windll.user32.FindWindowW(None, WINDOW_TITLE)
-        if hwnd:
-            ctypes.windll.user32.ShowWindow(hwnd, 9)  # SW_RESTORE
-            ctypes.windll.user32.SetForegroundWindow(hwnd)
+        if _focus_existing():
+            return None
+        # 叫不醒就别一声不吭地退掉，否则用户只会觉得「双击没反应」
+        _notice(
+            "已经有一个「QQBot 控制台」在运行，但没能把它叫到前面。\n\n"
+            "· 看右下角托盘：点一下那里的图标就能打开\n"
+            "· 托盘里也没有的话，去任务管理器结束 QQBot.exe / pythonw.exe 再启动"
+        )
         return None
     _MUTEX = handle
     return handle
