@@ -29,6 +29,21 @@ from .widgets import (
 )
 
 WINDOW_TITLE = "QQBot 控制台"
+# 第二个实例唤起第一个实例用的自定义消息：两边用同一个字符串注册，
+# 系统保证拿到同一个消息号。收到就走托盘同款 ("cmd", "show") 路径，
+# 由 Qt 自己把窗口显示出来——外部用 ShowWindow 硬拉会和 Qt 的隐藏状态错位。
+_SHOW_MSG_NAME = "QQBotConsoleShow"
+_show_msg_id = 0
+
+
+def show_message_id() -> int:
+    """RegisterWindowMessageW 的结果全系统一致，拿不到（非 win32）返回 0。"""
+    global _show_msg_id
+    if sys.platform == "win32" and not _show_msg_id:
+        import ctypes
+
+        _show_msg_id = int(ctypes.windll.user32.RegisterWindowMessageW(_SHOW_MSG_NAME))
+    return _show_msg_id
 # (页面 key, 导航文字, 眉题)
 NAV_ITEMS = (
     ("overview", "概览", "DASHBOARD"),
@@ -170,6 +185,10 @@ class ConsoleApp(QMainWindow):
             if bytes(eventType) != b"windows_generic_MSG":
                 return super().nativeEvent(eventType, message)
             msg = wt.MSG.from_address(int(message))
+            if msg.message == show_message_id():
+                # 另一个实例在叫我们：走托盘同款路径，用 Qt 把窗口真正显示出来
+                self.queue.put(("cmd", "show"))
+                return True, 0
             if msg.message == 0x0083:  # WM_NCCALCSIZE
                 # 最大化时交给系统算，否则内容会顶到屏幕边缘外
                 if msg.wParam and not ctypes.windll.user32.IsZoomed(hwnd):

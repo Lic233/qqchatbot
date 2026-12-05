@@ -37,12 +37,13 @@ def _notice(message: str) -> None:
 def _focus_existing() -> bool:
     """把已在运行的窗口叫到前面，返回是否真的叫起来了。
 
-    直接 SetForegroundWindow 十有八九会被 Windows 的前台锁拦下（后台进程不许抢焦点），
-    所以先 AttachThreadInput 挂到当前前台线程上再抢，抢完立刻解挂。
-    实在抢不到就返回 False，让调用方给用户一句明确的提示。
+    窗口是被 Qt hide() 藏起来（关到托盘）的，外部进程用 ShowWindow 硬拉
+    只会把原生窗口层顶出来，Qt 这边仍认为窗口是隐藏的，结果就是「窗口
+    存在但画不出来」。所以这里只发一条自定义消息，让运行中的实例自己在
+    Qt 里 show_window()；发完再试着把焦点抢过来。
     """
     try:
-        from .ui.app import WINDOW_TITLE
+        from .ui.app import WINDOW_TITLE, show_message_id
     except Exception:  # noqa: BLE001 - 连窗口标题都拿不到，肯定叫不醒
         return False
 
@@ -50,6 +51,7 @@ def _focus_existing() -> bool:
     kernel32 = ctypes.windll.kernel32
     user32.FindWindowW.restype = ctypes.c_void_p
     user32.GetForegroundWindow.restype = ctypes.c_void_p
+    msg_id = show_message_id()
 
     for attempt in range(3):
         hwnd = user32.FindWindowW(None, WINDOW_TITLE)
@@ -58,7 +60,16 @@ def _focus_existing() -> bool:
             time.sleep(0.2)
             continue
 
-        user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+        # 让运行中的实例自己用 Qt 显示窗口（消息异步，给它一点处理时间）
+        if msg_id:
+            user32.PostMessageW(hwnd, msg_id, 0, 0)
+        time.sleep(0.25)
+        if not user32.IsWindowVisible(hwnd):
+            time.sleep(0.3 * (attempt + 1))
+            if not user32.IsWindowVisible(hwnd):
+                continue
+
+        # 窗口出来了就顺带抢一下前台；抢不到也算了，窗口已经可见
         foreground = user32.GetForegroundWindow()
         if foreground != hwnd:
             this_thread = kernel32.GetCurrentThreadId()
@@ -72,10 +83,9 @@ def _focus_existing() -> bool:
             user32.SetForegroundWindow(hwnd)
             if attached:
                 user32.AttachThreadInput(this_thread, front_thread, False)
-        if user32.GetForegroundWindow() == hwnd:
-            return True
-        user32.SwitchToThisWindow(hwnd, True)
-        time.sleep(0.15 * (attempt + 1))
+            if user32.GetForegroundWindow() != hwnd:
+                user32.SwitchToThisWindow(hwnd, True)
+        return True
     return False
 
 
