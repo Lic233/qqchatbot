@@ -17,6 +17,7 @@ from .cs import (
 )
 from .devil_roulette import DevilRoulette
 from .features import *  # noqa: F401,F403
+from .switches import enabled as feature_enabled, feature_of
 from .forge import (
     COMMAND_ENCHANT,
     MAX_STRIKE_BATCH,
@@ -279,6 +280,13 @@ class Handler:
         # 但 Handler 也可能被自检/其它来源直接调用，这里兜底保证命令干净。
         command = normalize_content(event.content)
 
+        # 功能开关总闸：这条命令属于某个被关掉的玩法时，回一句提示就收工 ——
+        # 既不让它掉进 AI 闲聊，也不至于完全没反应。
+        blocked = feature_of(command)
+        if blocked is not None and not feature_enabled(blocked.key):
+            await self._notify_disabled(blocked, event)
+            return True
+
         # 顺手看一眼这个人的宠物有没有快趴窝（任一属性低于 10 就顶一句）。
         # 走被动回复挂在当前这条消息上，不吃主动消息配额。
         await self._maybe_warn_pet(event)
@@ -327,22 +335,23 @@ class Handler:
             return True
 
         # 保存老婆（可带名字）
-        if command == "保存老婆" or command.startswith("保存老婆"):
+        if (command == "保存老婆" or command.startswith("保存老婆")) \
+                and feature_enabled("wife"):
             await self._handle_save_wife(command, event)
             return True
 
         # 今日猫娘 / 随机老婆
-        if command in WIFE_COMMANDS:
+        if command in WIFE_COMMANDS and feature_enabled("wife"):
             await self._handle_wife(command, event)
             return True
 
         # 打卡 / 签到（固定命令）
-        if command in ("打卡", "签到"):
+        if command in ("打卡", "签到") and feature_enabled("checkin"):
             await self._handle_checkin(command, event)
             return True
 
         # 抽卡 / 开箱 / 库存（固定命令，任何时候都认）
-        if command in CARD_COMMANDS:
+        if command in CARD_COMMANDS and feature_enabled("cards"):
             await self._handle_cards(command, event)
             return True
 
@@ -354,17 +363,17 @@ class Handler:
             key = (candidate or "").strip().lstrip("/／").strip().lower()
             # 允许带参数：「cs赛事 今天」也走同一套（参数暂时不用，原插件也不看）
             key = key.split(None, 1)[0] if key else ""
-            if key in CS_COMMANDS:
+            if key in CS_COMMANDS and feature_enabled("cs"):
                 await self._handle_cs(results=False, event=event)
                 return True
-            if key in CS_RESULT_COMMANDS:
+            if key in CS_RESULT_COMMANDS and feature_enabled("cs"):
                 await self._handle_cs(results=True, event=event)
                 return True
 
         # 锻造：新系统（「锻造」开面板，之后全靠按钮）+ 排行榜。
         # 旧系统（锻造 石剑 / 用力砸 / 结束锻造 / 附魔 / 重构）入口已关，
         # 这些词现在不再命中任何规则 —— 完全没反应，也不会掉进 AI 闲聊。
-        if await self._handle_forge_new(command, event):
+        if feature_enabled("forge") and await self._handle_forge_new(command, event):
             return True
         if LEGACY_FORGE_ENABLED:
             for candidate in (
@@ -377,7 +386,7 @@ class Handler:
         # 宠物冒险（把锻造出来的剑交给宠物）：文字入口「宠物 冒险」/「剑库」，
         # 之后全靠面板按钮（data 是「冒险 …」）。放在宠物命令前面 ——
         # 「宠物 冒险」虽然也带「宠物」前缀，但不属于 pet.py 那套动作表。
-        if await self._handle_pet_sword(command, event):
+        if feature_enabled("pet_sword") and await self._handle_pet_sword(command, event):
             return True
 
         # 宠物：面板 / 发呆 / 工作 / 学习 / 吃饭。面板按钮的 data 就是这套命令，
@@ -386,18 +395,20 @@ class Handler:
             command,
             self._strip_leading_name(command) if command else None,
         ):
-            if candidate and await self._handle_pet(candidate, event):
+            if candidate and feature_enabled("pet") \
+                    and await self._handle_pet(candidate, event):
                 return True
 
         # 弗一把（Minecraft 物品版）：开局 / 状态 / 榜单 / 认输 / 猜词。
         # 排在固定命令之后 —— 局内发「宠物」「锻造」照样管用；普通闲聊
         # handle() 返回 None，不会抢规则，也不会抢 AI。
-        if await self._handle_mc_guess(command, event):
+        if feature_enabled("mc_guess") and await self._handle_mc_guess(command, event):
             return True
 
         # 恶魔轮盘赌：主菜单 / 单人打大肥鱼 / 双人对赌 / 面板按钮。
         # 按钮 data 以「轮盘」开头，普通闲聊不会被它抢走。
-        if await self._handle_devil_roulette(command, event):
+        if feature_enabled("roulette") \
+                and await self._handle_devil_roulette(command, event):
             return True
 
         # 实测：@ 的位置有时会留下机器人自己的名字（日志里出现过
@@ -408,9 +419,9 @@ class Handler:
         # 命令优先于 AI：`@机器人 保存吊图` 仍然存图，不会变成闲聊。
         # 这和原插件（@ 一律走 AI）有意不同，见 README。
         for candidate in candidates:
-            if await self._handle_save(candidate, event):
+            if feature_enabled("diaotu") and await self._handle_save(candidate, event):
                 return True
-            if await self._handle_send(candidate, event):
+            if feature_enabled("diaotu") and await self._handle_send(candidate, event):
                 return True
             if await self._apply_rules(candidate, event):
                 return True
@@ -419,9 +430,19 @@ class Handler:
         if addressed and self.chat is not None:
             if await self._handle_video(command, event, video_link):
                 return True
-            await self._reply_ai(variant or command, event)
-            return True
+            if feature_enabled("ai"):
+                await self._reply_ai(variant or command, event)
+                return True
         return False
+
+    async def _notify_disabled(self, item, event: Incoming) -> None:
+        """功能被关掉时的统一回复。"""
+        log(f"[开关] 「{item.label}」已关闭，忽略命令：{event.content[:40]!r}")
+        await self.sender.text(
+            event.group_openid,
+            f"「{item.label}」已经被管理员关掉了。",
+            event.msg_id,
+        )
 
     async def _handle_mc_guess(self, command: str, event: Incoming) -> bool:
         """「弗一把」：难度面板 / 开局 / 状态 / 榜单 / 认输 / 猜词。

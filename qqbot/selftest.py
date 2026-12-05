@@ -5061,6 +5061,71 @@ async def selftest() -> int:
 
     handler.swords.clear()
 
+    print("== 功能开关 ==")
+    import os as _os
+
+    from . import switches as _switches
+
+    expect(
+        "开关清单里每一项都有环境变量和文案",
+        all(item.env and item.label and item.hint for item in _switches.FEATURES),
+    )
+    expect("「宠物医院」不会被当成宠物命令", _switches.feature_of("宠物医院") is None)
+    expect(
+        "「宠物 冒险」优先归到宠物冒险",
+        (_switches.feature_of("宠物 冒险") or _switches.feature_of("闲聊")).key
+        == "pet_sword",
+    )
+
+    saved = {
+        "cards": _os.environ.get("QQCHATBOT_CARDS"),
+        "pet": _os.environ.get("QQCHATBOT_PET"),
+        "ai": _os.environ.get("QQCHATBOT_AI"),
+    }
+
+    _os.environ["QQCHATBOT_CARDS"] = "0"
+    sender.events.clear()
+    await feed("抽卡")
+    expect(
+        "关掉抽卡后只回一句提示",
+        sender.events == [("text", "「抽卡开箱」已经被管理员关掉了。")],
+    )
+
+    _os.environ["QQCHATBOT_PET"] = "0"
+    sender.events.clear()
+    sender.panels.clear()
+    await feed("宠物")
+    expect(
+        "关掉宠物后不弹面板，只回提示",
+        bool(sender.events)
+        and "已经被管理员关掉" in sender.events[0][1]
+        and not sender.panels,
+    )
+
+    _os.environ["QQCHATBOT_AI"] = "0"
+    sender.events.clear()
+    await feed("今天天气怎么样", mentioned=True)
+    expect("关掉 AI 后 @ 机器人不再闲聊", sender.events == [])
+
+    for key, env in (
+        ("cards", "QQCHATBOT_CARDS"),
+        ("pet", "QQCHATBOT_PET"),
+        ("ai", "QQCHATBOT_AI"),
+    ):
+        value = saved[key]
+        if value is None:
+            _os.environ.pop(env, None)
+        else:
+            _os.environ[env] = value
+
+    sender.events.clear()
+    await feed("抽卡")
+    expect(
+        "恢复开关后抽卡又能用",
+        bool(sender.events)
+        and any(word in sender.events[0][1] for word in ("抽到了", "重复", "明天")),
+    )
+
     print("== 规则覆盖 ==")
     rules_path = paths.data / "official_rules.json"
     rules_path.write_text(json.dumps({"text": {"测试规则": "规则生效"}}, ensure_ascii=False),

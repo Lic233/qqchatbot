@@ -33,7 +33,15 @@ __pycache__/
 *.py[cod]
 *.log
 
+# 打包产物
+dist/
+build/
+
 # 系统垃圾文件
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# 控制台运行时状态 / 调试残留
+config/console.json
+check_out.bin

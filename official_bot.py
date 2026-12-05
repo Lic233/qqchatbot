@@ -41,6 +41,7 @@ import os
 import sys
 
 import lyrics_line
+from stop_signal import attach as attach_stop_signal
 
 from qqbot.ai import DeepSeek, web_search
 from qqbot.api import GroupSender, QQBotAPI
@@ -92,6 +93,33 @@ async def check_credentials(appid: str, secret: str) -> int:
     log(f"[检查] AppID {mask(appid)} 鉴权成功，token {mask(token)}")
     log(f"[检查] 网关地址：{url}")
     return 0
+
+
+async def _wait_signal(stop_signal) -> None:
+    while not stop_signal.is_set():
+        await asyncio.sleep(0.2)
+
+
+async def _run_until_stopped(gateway, stop_signal) -> None:
+    """跑网关，直到控制台点「停止」。
+
+    不是硬杀进程：收到信号后取消网关任务、让 asyncio 正常收尾再退出，
+    避免正好在写 JSON 存档时被 TerminateProcess 截断。
+    """
+    gateway_task = asyncio.create_task(gateway.run())
+    watcher = asyncio.create_task(_wait_signal(stop_signal))
+    done, pending = await asyncio.wait(
+        {gateway_task, watcher}, return_when=asyncio.FIRST_COMPLETED
+    )
+    for task in pending:
+        task.cancel()
+    await asyncio.gather(*pending, return_exceptions=True)
+    if watcher in done:
+        log("[控制台] 收到停止请求，正在收工")
+        return
+    error = gateway_task.exception()
+    if error is not None:
+        raise error
 
 
 async def main_async(args: argparse.Namespace) -> int:
@@ -164,11 +192,18 @@ async def main_async(args: argparse.Namespace) -> int:
     # 本地 GPT-SoVITS 要加载模型，先在后台热起来，等第一条语音时就不用干等。
     asyncio.create_task(prewarm_voice())
     gateway = Gateway(api, handler)
+    # 控制台会通过命名事件通知收工；命令行直接跑时没有这个变量，照旧 Ctrl+C。
+    stop_signal = attach_stop_signal(os.getenv("QQBOT_STOP_EVENT", ""))
     try:
-        await gateway.run()
+        if stop_signal is None:
+            await gateway.run()
+        else:
+            await _run_until_stopped(gateway, stop_signal)
     except KeyboardInterrupt:
         log("已停止")
     finally:
+        if stop_signal is not None:
+            stop_signal.close()
         keep_awake(False)
     return 0
 
