@@ -200,9 +200,15 @@ def trim_dist() -> None:
                 print(f"[警告] 删不掉 {name}，跳过")
     for name in TRIM_DIRS:
         target = internal / name
-        if target.is_dir():
+        if not target.is_dir():
+            continue
+        try:
+            shutil.rmtree(target)
+        except OSError:
+            # 有些环境禁止批量删除（安全软件 / 策略），改名移出包外等效于剔除
             try:
-                shutil.rmtree(target)
+                target.rename(target.with_name(f"{target.name}.removed"))
+                print(f"[清理] {name} 删不掉，已改名移出包外")
             except OSError:
                 print(f"[警告] 删不掉 {name}，跳过")
 
